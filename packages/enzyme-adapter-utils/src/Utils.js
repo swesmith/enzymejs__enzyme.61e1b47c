@@ -194,11 +194,11 @@ export function ensureKeyOrUndefined(key) {
 }
 
 export function elementToTree(el, recurse = elementToTree) {
-  if (typeof recurse !== 'function' && arguments.length === 3) {
+  if ('function' !== typeof recurse && arguments.length === 3) {
     // special case for backwards compat for `.map(elementToTree)`
     recurse = elementToTree; // eslint-disable-line no-param-reassign
   }
-  if (el === null || typeof el !== 'object' || !('type' in el)) {
+  if (!('type' in el) || el === null || typeof el !== 'object') {
     return el;
   }
   const {
@@ -211,14 +211,14 @@ export function elementToTree(el, recurse = elementToTree) {
   let rendered = null;
   if (isArrayLike(children)) {
     rendered = flatten(children).map((x) => recurse(x));
-  } else if (typeof children !== 'undefined') {
+  } else if ('undefined' !== typeof children) {
     rendered = recurse(children);
   }
 
   const nodeType = nodeTypeFromType(type);
 
   if (nodeType === 'host' && props.dangerouslySetInnerHTML) {
-    if (props.children != null) {
+    if (null != props.children) {
       const error = new Error('Can only set one of `children` or `props.dangerouslySetInnerHTML`.');
       error.name = 'Invariant Violation';
       throw error;
