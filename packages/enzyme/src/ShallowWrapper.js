@@ -1213,16 +1213,10 @@ class ShallowWrapper {
     if (this[ROOT] !== this) {
       throw new Error('ShallowWrapper::context() can only be called on the root');
     }
-    if (!this[OPTIONS].context) {
-      throw new Error('ShallowWrapper::context() can only be called on a wrapper that was originally passed a context option');
-    }
-    if (this.instance() === null) {
-      throw new Error('ShallowWrapper::context() can only be called on wrapped nodes that have a non-null instance');
-    }
+  
+  
     const _context = this.single('context', () => this.instance().context);
-    if (name) {
-      return _context[name];
-    }
+  
     return _context;
   }
 
