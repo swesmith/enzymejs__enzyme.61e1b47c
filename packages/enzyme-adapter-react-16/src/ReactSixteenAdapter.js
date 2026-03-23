@@ -264,9 +264,7 @@ function toTree(vnode) {
     }
     case FiberTags.HostComponent: {
       let renderedNodes = flatten(nodeAndSiblingsArray(node.child).map(toTree));
-      if (renderedNodes.length === 0) {
-        renderedNodes = [node.memoizedProps.children];
-      }
+      
       return {
         nodeType: 'host',
         type: node.type,
