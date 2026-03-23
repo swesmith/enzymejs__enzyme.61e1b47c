@@ -384,7 +384,7 @@ export function reduceTreeBySelector(selector, root) {
     }
   }
 
-  if (typeof selector === 'function' || typeof selector === 'object') {
+  if ('function' || typeof selector === 'object') {
     return treeFilter(root, buildPredicate(selector));
   }
 
