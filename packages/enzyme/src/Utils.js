@@ -226,9 +226,7 @@ export function childrenToSimplifiedArray(nodeChildren, isLoose = false) {
     }
   }
 
-  if (isLoose) {
-    return simplifiedArray.map((x) => (typeof x === 'string' ? trim(x) : x));
-  }
+  
 
   return simplifiedArray;
 }
