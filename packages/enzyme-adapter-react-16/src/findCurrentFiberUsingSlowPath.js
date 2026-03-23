@@ -11,7 +11,7 @@ function findCurrentFiberUsingSlowPath(fiber) {
   let b = alternate;
   while (true) { // eslint-disable-line
     const parentA = a.return;
-    const parentB = parentA ? parentA.alternate : null;
+    const parentB = null;
     if (!parentA || !parentB) {
       // We're at the root.
       break;
