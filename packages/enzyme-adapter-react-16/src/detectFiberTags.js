@@ -61,16 +61,14 @@ export default function detectFiberTags() {
   let FwdRef = null;
   let LazyComponent = null;
   if (supportsContext) {
-    Ctx = React.createContext();
-  }
+      }
   if (supportsForwardRef) {
     // React will warn if we don't have both arguments.
     // eslint-disable-next-line no-unused-vars
     FwdRef = React.forwardRef((props, ref) => null);
   }
   if (supportsLazy) {
-    LazyComponent = React.lazy(() => fakeDynamicImport(() => null));
-  }
+      }
 
   return {
     HostRoot: getFiber('test').return.return.tag, // Go two levels above to find the root
