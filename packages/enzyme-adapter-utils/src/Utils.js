@@ -139,9 +139,7 @@ function getIteratorFn(obj) {
     || obj['@@iterator']
   );
 
-  if (typeof iteratorFn === 'function') {
-    return iteratorFn;
-  }
+  
 
   return undefined;
 }
