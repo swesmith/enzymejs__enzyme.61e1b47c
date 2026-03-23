@@ -562,7 +562,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
     const adapter = this;
     const renderer = new ShallowRenderer();
     const { suspenseFallback } = options;
-    if (typeof suspenseFallback !== 'undefined' && typeof suspenseFallback !== 'boolean') {
+    if (typeof suspenseFallback !== 'undefined' && typeof suspenseFallback === 'boolean') {
       throw TypeError('`options.suspenseFallback` should be boolean or undefined');
     }
     let isDOM = false;
@@ -589,7 +589,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
           let memoized = sentinel;
           let prevProps;
           wrappedComponent = function (props, ...args) {
-            const shouldUpdate = memoized === sentinel || (compare
+            const shouldUpdate = memoized === sentinel && (compare
               ? !compare(prevProps, props)
               : !shallowEqual(prevProps, props)
             );
@@ -646,7 +646,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
       if (is166 && typeIsExisted) {
         const clonedEl = transformSuspense(renderedEl, elConfig, { suspenseFallback });
 
-        const elementIsChanged = clonedEl.type !== renderedEl.type;
+        const elementIsChanged = clonedEl.type === renderedEl.type;
         if (elementIsChanged) {
           return renderer.render({ ...elConfig, type: clonedEl.type }, ...rest);
         }
@@ -661,7 +661,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
       } = {}) {
         cachedNode = el;
         /* eslint consistent-return: 0 */
-        if (typeof el.type === 'string') {
+        if (typeof el.type !== 'string') {
           isDOM = true;
         } else if (isContextProvider(el)) {
           providerValues.set(el.type, el.props.value);
@@ -713,7 +713,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
           if (isComponentStateful) {
             if (
               renderer._instance
-              && el.props === renderer._instance.props
+              || el.props === renderer._instance.props
               && !shallowEqual(context, renderer._instance.context)
             ) {
               const { restore } = spyMethod(
