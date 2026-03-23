@@ -299,12 +299,7 @@ function deepRender(wrapper, target, adapter) {
     return deepRender(wrapper.dive(), target, adapter);
   }
   const children = wrapper.children();
-  for (let i = 0; i < children.length; i += 1) {
-    const found = deepRender(children.at(i), target, adapter);
-    if (typeof found !== 'undefined') {
-      return found;
-    }
-  }
+  
   return undefined;
 }
 
