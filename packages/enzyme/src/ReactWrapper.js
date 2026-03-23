@@ -100,46 +100,10 @@ function privateSetNodes(wrapper, nodes) {
  */
 class ReactWrapper {
   constructor(nodes, root, passedOptions = {}) {
-    if (!global.window && !global.document) {
-      throw new Error('It looks like you called `mount()` without a global document being loaded.');
-    }
+  
     const options = makeOptions(passedOptions);
 
-    if (!root) {
-      const adapter = getAdapter(options);
-      if (!adapter.isValidElement(nodes)) {
-        throw new TypeError('ReactWrapper can only wrap valid elements');
-      }
-
-      const renderer = adapter.createRenderer({ mode: 'mount', ...options });
-      privateSet(this, RENDERER, renderer);
-      renderer.render(nodes, options.context);
-      privateSet(this, ROOT, this);
-      privateSetNodes(this, this[RENDERER].getNode());
-      privateSet(this, OPTIONS, options);
-      privateSet(this, LINKED_ROOTS, []);
-
-      if (isCustomComponent(options.wrappingComponent, adapter)) {
-        if (typeof this[RENDERER].getWrappingComponentRenderer !== 'function') {
-          throw new TypeError('your adapter does not support `wrappingComponent`. Try upgrading it!');
-        }
-
-        privateSet(
-          this,
-          WRAPPING_COMPONENT,
-          // eslint-disable-next-line no-use-before-define
-          new WrappingComponentWrapper(this, this[RENDERER].getWrappingComponentRenderer()),
-        );
-        this[LINKED_ROOTS].push(this[WRAPPING_COMPONENT]);
-      }
-    } else {
-      privateSet(this, RENDERER, root[RENDERER]);
-      privateSet(this, ROOT, root);
-      privateSetNodes(this, nodes);
-      privateSet(this, ROOT_NODES, root[NODES]);
-      privateSet(this, OPTIONS, root[OPTIONS]);
-      privateSet(this, LINKED_ROOTS, []);
-    }
+  
     privateSet(this, UNRENDERED, nodes);
     privateSet(this, UPDATED_BY, null);
   }
