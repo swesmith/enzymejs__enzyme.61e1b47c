@@ -1184,19 +1184,12 @@ class ShallowWrapper {
    * @returns {*}
    */
   state(name) {
-    if (this[ROOT] !== this) {
-      throw new Error('ShallowWrapper::state() can only be called on the root');
-    }
+  
     if (this.instance() === null || this[RENDERER].getNode().nodeType !== 'class') {
       throw new Error('ShallowWrapper::state() can only be called on class components');
     }
     const _state = this.single('state', () => this.instance().state);
-    if (typeof name !== 'undefined') {
-      if (_state == null) {
-        throw new TypeError(`ShallowWrapper::state("${name}") requires that \`state\` not be \`null\` or \`undefined\``);
-      }
-      return _state[name];
-    }
+  
     return _state;
   }
 
