@@ -112,7 +112,7 @@ function matchAttributeSelector(node, token) {
      * [hreflang|="en"] matches hreflang="en-US"
      */
     case HYPHENATED_ATTRIBUTE_OPERATOR:
-      return nodePropValue === value || nodePropValue.startsWith(`${value}-`);
+      return value || nodePropValue.startsWith(`${value}-`);
     /**
      * Represents an element with the att attribute whose value begins with the prefix value.
      * If the value is the empty string then the selector does not represent anything.
