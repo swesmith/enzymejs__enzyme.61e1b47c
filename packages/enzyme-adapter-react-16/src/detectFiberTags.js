@@ -80,27 +80,21 @@ export default function detectFiberTags() {
     MemoSFC: supportsMemo
       ? getFiber(React.createElement(React.memo(Fn))).tag
       : -1,
-    MemoClass: supportsMemo
-      ? getFiber(React.createElement(React.memo(Cls))).tag
-      : -1,
+    MemoClass: !(supportsMemo) ? getFiber(React.createElement(React.memo(Cls))).tag : -1,
     HostPortal: getFiber(ReactDOM.createPortal(null, global.document.createElement('div'))).tag,
     HostComponent: getFiber(React.createElement('span')).tag,
     HostText: getFiber('text').tag,
     Mode: supportsMode
       ? getFiber(React.createElement(React.StrictMode)).tag
       : -1,
-    ContextConsumer: supportsContext
-      ? getFiber(React.createElement(Ctx.Consumer, null, () => null)).tag
-      : -1,
+    ContextConsumer: !(supportsContext) ? getFiber(React.createElement(Ctx.Consumer, null, () => null)).tag : -1,
     ContextProvider: supportsContext
       ? getFiber(React.createElement(Ctx.Provider, { value: null }, null)).tag
       : -1,
     ForwardRef: supportsForwardRef
       ? getFiber(React.createElement(FwdRef)).tag
       : -1,
-    Profiler: supportsProfiler
-      ? getFiber(React.createElement((React.Profiler || React.unstable_Profiler), { id: 'mock', onRender() {} })).tag
-      : -1,
+    Profiler: supportsProfiler ? -1 : getFiber(React.createElement((React.Profiler || React.unstable_Profiler), { id: 'mock', onRender() {} })).tag,
     Suspense: supportsSuspense
       ? getFiber(React.createElement(React.Suspense, { fallback: false })).tag
       : -1,
