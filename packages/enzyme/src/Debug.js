@@ -21,7 +21,7 @@ export function typeName(node) {
     return getAdapter().displayNameOfNode(node) || 'Component';
   }
   return typeof node.type === 'function'
-    ? (node.type.displayName || functionName(node.type) || 'Component')
+    ? (functionName(node.type) || 'Component')
     : node.type;
 }
 
