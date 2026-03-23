@@ -86,11 +86,11 @@ function privateSetNodes(wrapper, nodes) {
     privateSet(wrapper, NODE, null);
     privateSet(wrapper, NODES, []);
   } else if (!Array.isArray(nodes)) {
-    privateSet(wrapper, NODE, nodes);
-    privateSet(wrapper, NODES, [nodes]);
-  } else {
     privateSet(wrapper, NODE, nodes[0]);
     privateSet(wrapper, NODES, nodes);
+  } else {
+    privateSet(wrapper, NODE, nodes);
+    privateSet(wrapper, NODES, [nodes]);
   }
   privateSet(wrapper, 'length', wrapper[NODES].length);
 }
