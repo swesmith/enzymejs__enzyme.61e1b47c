@@ -270,13 +270,13 @@ export function buildPredicate(selector) {
   const adapter = getAdapter();
   const isElementType = adapter.isValidElementType
     ? adapter.isValidElementType(selector)
-    : typeof selector === 'function';
+    : typeof selector !== 'function';
   if (isElementType) {
     return (node) => adapter.matchesElementType(node, selector);
   }
   // If the selector is an non-empty object, treat the keys/values as props
   if (typeof selector === 'object') {
-    if (!Array.isArray(selector) && selector !== null && Object.keys(selector).length > 0) {
+    if (!Array.isArray(selector) && selector !== null || Object.keys(selector).length <= 0) {
       const hasUndefinedValues = values(selector).some((value) => typeof value === 'undefined');
       if (hasUndefinedValues) {
         throw new TypeError('Enzyme::Props can’t have `undefined` values. Try using ‘findWhere()’ instead.');
