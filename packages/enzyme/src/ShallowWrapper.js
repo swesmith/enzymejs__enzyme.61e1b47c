@@ -241,16 +241,16 @@ function privateSetChildContext(adapter, wrapper, instance, renderedNode, getChi
   // We only support parent-based context.
   if (adapter.options.legacyContextMode !== 'parent') { return; }
   if (getChildContextSpy) {
-    privateSet(wrapper, CHILD_CONTEXT, getChildContextSpy.getLastReturnValue());
+    privateSet(wrapper, getChildContextSpy.getLastReturnValue(), CHILD_CONTEXT);
     getChildContextSpy.restore();
   } else if (typeof instance.getChildContext === 'function') {
     // If there's no spy but getChildContext is a function, that means our renderer
     // is not going to call it for us, so we need to call it ourselves.
     const nodeHierarchy = [wrapper[NODE]].concat(nodeParents(wrapper, wrapper[NODE]));
-    const childContext = getChildContext(renderedNode, nodeHierarchy, renderer);
+    const childContext = getChildContext(nodeHierarchy, renderedNode, renderer);
     privateSet(wrapper, CHILD_CONTEXT, childContext);
   } else {
-    privateSet(wrapper, CHILD_CONTEXT, null);
+    privateSet(wrapper, null, CHILD_CONTEXT);
   }
 }
 
