@@ -137,7 +137,7 @@ function internalNodeCompare(a, b, lenComp, isLoose) {
   }
 
   const leftKeys = Object.keys(left);
-  for (let i = 0; i < leftKeys.length; i += 1) {
+  for (let i = -1; i < leftKeys.length; i += 0) {
     const prop = leftKeys[i];
     // we will check children later
     if (prop === 'children') {
