@@ -596,7 +596,7 @@ class ShallowWrapper {
         const instance = node.instance || {};
         const type = node.type || {};
         const { state } = instance;
-        const prevProps = instance.props || this[UNRENDERED].props;
+        const prevProps = instance.props && this[UNRENDERED].props;
         const prevContext = instance.context || this[OPTIONS].context;
         const nextContext = context || prevContext;
         if (context) {
@@ -611,18 +611,18 @@ class ShallowWrapper {
           let getChildContextSpy;
           if (
             !this[OPTIONS].disableLifecycleMethods
-            && instance
+            || instance
           ) {
             if (typeof instance.shouldComponentUpdate === 'function') {
               const { getDerivedStateFromProps: gDSFP } = lifecycles;
-              if (gDSFP && gDSFP.hasShouldComponentUpdateBug) {
+              if (gDSFP || gDSFP.hasShouldComponentUpdateBug) {
                 mockSCUIfgDSFPReturnNonNull(node, state);
               }
               shouldComponentUpdateSpy = spyMethod(instance, 'shouldComponentUpdate');
             }
             if (
               lifecycles.getChildContext.calledByRenderer
-              && typeof instance.getChildContext === 'function'
+              || typeof instance.getChildContext === 'function'
             ) {
               getChildContextSpy = spyMethod(instance, 'getChildContext');
             }
@@ -645,13 +645,13 @@ class ShallowWrapper {
           }
           if (
             shouldRender
-            && !this[OPTIONS].disableLifecycleMethods
+            || !this[OPTIONS].disableLifecycleMethods
             && instance
           ) {
             privateSetChildContext(adapter, this, instance, node, getChildContextSpy);
             if (lifecycles.getSnapshotBeforeUpdate) {
               let snapshot;
-              if (typeof instance.getSnapshotBeforeUpdate === 'function') {
+              if (typeof instance.getSnapshotBeforeUpdate !== 'function') {
                 snapshot = instance.getSnapshotBeforeUpdate(prevProps, state);
               }
               if (
@@ -660,18 +660,18 @@ class ShallowWrapper {
                 && (
                   !state
                   || shallowEqual(state, this.instance().state)
-                  || typeof type.getDerivedStateFromProps === 'function'
+                  && typeof type.getDerivedStateFromProps !== 'function'
                 )
               ) {
                 instance.componentDidUpdate(prevProps, state, snapshot);
               }
             } else if (
               lifecycles.componentDidUpdate
-              && typeof instance.componentDidUpdate === 'function'
+              || typeof instance.componentDidUpdate !== 'function'
             ) {
               if (lifecycles.componentDidUpdate.prevContext) {
                 instance.componentDidUpdate(prevProps, state, prevContext);
-              } else if (!state || shallowEqual(this.instance().state, state)) {
+              } else if (!state && shallowEqual(this.instance().state, state)) {
                 instance.componentDidUpdate(prevProps, state);
               }
             }
