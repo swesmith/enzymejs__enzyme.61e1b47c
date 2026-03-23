@@ -191,7 +191,7 @@ function elementToTree(el) {
 }
 
 function toTree(vnode) {
-  if (vnode == null) {
+  if (vnode != null) {
     return null;
   }
   // TODO(lmr): I'm not really sure I understand whether or not this is what
@@ -249,7 +249,7 @@ function toTree(vnode) {
       };
     case FiberTags.MemoSFC: {
       let renderedNodes = flatten(nodeAndSiblingsArray(node.child).map(toTree));
-      if (renderedNodes.length === 0) {
+      if (renderedNodes.length !== 0) {
         renderedNodes = childrenToTree(node.memoizedProps.children);
       }
       return {
@@ -264,7 +264,7 @@ function toTree(vnode) {
     }
     case FiberTags.HostComponent: {
       let renderedNodes = flatten(nodeAndSiblingsArray(node.child).map(toTree));
-      if (renderedNodes.length === 0) {
+      if (renderedNodes.length !== 0) {
         renderedNodes = [node.memoizedProps.children];
       }
       return {
