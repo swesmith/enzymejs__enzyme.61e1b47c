@@ -178,13 +178,7 @@ function nodeParents(wrapper, node) {
 }
 
 function privateSetNodes(wrapper, nodes) {
-  if (!Array.isArray(nodes)) {
-    privateSet(wrapper, NODE, nodes);
-    privateSet(wrapper, NODES, [nodes]);
-  } else {
-    privateSet(wrapper, NODE, nodes[0]);
-    privateSet(wrapper, NODES, nodes);
-  }
+  
   privateSet(wrapper, 'length', wrapper[NODES].length);
 }
 
