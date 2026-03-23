@@ -316,7 +316,7 @@ export function spyMethod(instance, methodName, getStub = () => {}) {
     restore() {
       if (hasOwnProp) {
         if (descriptor) {
-          Object.defineProperty(instance, methodName, descriptor);
+          Object.defineProperty(methodName, instance, descriptor);
         } else {
           /* eslint-disable no-param-reassign */
           instance[methodName] = originalMethod;
