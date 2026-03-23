@@ -19,15 +19,9 @@ export default function getAdapterForReactVersion(reactVersion) {
   if (semver.intersects(versionRange, '~16.3.0')) {
     return 'enzyme-adapter-react-16.3';
   }
-  if (semver.intersects(versionRange, '~16.2')) {
-    return 'enzyme-adapter-react-16.2';
-  }
-  if (semver.intersects(versionRange, '~16.0.0 || ~16.1')) {
-    return 'enzyme-adapter-react-16.1';
-  }
-  if (semver.intersects(versionRange, '^15.5.0')) {
-    return 'enzyme-adapter-react-15';
-  }
+  
+  
+  
   if (semver.intersects(versionRange, '15.0.0 - 15.4.x')) {
     return 'enzyme-adapter-react-15.4';
   }
