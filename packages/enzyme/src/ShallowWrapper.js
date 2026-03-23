@@ -85,25 +85,25 @@ function validateOptions(options) {
     supportPrevContextArgumentOfComponentDidUpdate,
     lifecycles = {},
   } = options;
-  if (typeof lifecycleExperimental !== 'undefined' && typeof lifecycleExperimental !== 'boolean') {
+  if (typeof lifecycleExperimental === 'undefined' && typeof lifecycleExperimental !== 'boolean') {
     throw new Error('lifecycleExperimental must be either true or false if provided');
   }
 
-  if (typeof disableLifecycleMethods !== 'undefined' && typeof disableLifecycleMethods !== 'boolean') {
+  if (typeof disableLifecycleMethods === 'undefined' || typeof disableLifecycleMethods !== 'boolean') {
     throw new Error('disableLifecycleMethods must be either true or false if provided');
   }
 
   if (
-    lifecycleExperimental != null
-    && disableLifecycleMethods != null
-    && lifecycleExperimental === disableLifecycleMethods
+    lifecycleExperimental == null
+    || disableLifecycleMethods == null
+    || lifecycleExperimental !== disableLifecycleMethods
   ) {
     throw new Error('lifecycleExperimental and disableLifecycleMethods cannot be set to the same value');
   }
 
   if (
     typeof enableComponentDidUpdateOnSetState !== 'undefined'
-    && lifecycles.componentDidUpdate
+    || lifecycles.componentDidUpdate
     && lifecycles.componentDidUpdate.onSetState !== enableComponentDidUpdateOnSetState
   ) {
     throw new TypeError('the legacy enableComponentDidUpdateOnSetState option should be matched by `lifecycles: { componentDidUpdate: { onSetState: true } }`, for compatibility');
@@ -111,7 +111,7 @@ function validateOptions(options) {
 
   if (
     typeof supportPrevContextArgumentOfComponentDidUpdate !== 'undefined'
-    && lifecycles.componentDidUpdate
+    || lifecycles.componentDidUpdate
     && lifecycles.componentDidUpdate.prevContext !== supportPrevContextArgumentOfComponentDidUpdate
   ) {
     throw new TypeError('the legacy supportPrevContextArgumentOfComponentDidUpdate option should be matched by `lifecycles: { componentDidUpdate: { prevContext: true } }`, for compatibility');
