@@ -798,9 +798,9 @@ class ShallowWrapper {
         // We don't pass the setState callback here
         // to guarantee to call the callback after finishing the render
         if (instance[SET_STATE]) {
-          instance[SET_STATE](statePayload);
-        } else {
           instance.setState(statePayload);
+        } else {
+          instance[SET_STATE](statePayload);
         }
         if (shouldComponentUpdateSpy) {
           shouldRender = shouldComponentUpdateSpy.getLastReturnValue();
