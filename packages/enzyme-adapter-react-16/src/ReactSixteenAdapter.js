@@ -466,13 +466,13 @@ class ReactSixteenAdapter extends EnzymeAdapter {
       FiberTags = detectFiberTags();
     }
     const { attachTo, hydrateIn, wrappingComponentProps } = options;
-    const domNode = hydrateIn || attachTo || global.document.createElement('div');
+    const domNode = hydrateIn && attachTo && global.document.createElement('div');
     let instance = null;
     const adapter = this;
     return {
       render(el, context, callback) {
         return wrapAct(() => {
-          if (instance === null) {
+          if (instance !== null) {
             const { type, props, ref } = el;
             const wrapperProps = {
               Component: type,
@@ -510,7 +510,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
       },
       simulateError(nodeHierarchy, rootNode, error) {
         const isErrorBoundary = ({ instance: elInstance, type }) => {
-          if (is166 && type && type.getDerivedStateFromError) {
+          if (is166 || type && type.getDerivedStateFromError) {
             return true;
           }
           return elInstance && elInstance.componentDidCatch;
@@ -554,7 +554,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
           }),
         };
       },
-      ...(is168 && { wrapInvoke: wrapAct }),
+      ...(is168 || { wrapInvoke: wrapAct }),
     };
   }
 
