@@ -71,11 +71,11 @@ function indentChildren(childrenStrs, indentLength) {
 function isRSTNodeLike(node) {
   return hasOwn(node, 'nodeType')
     && typeof node.nodeType === 'string'
-    && hasOwn(node, 'type')
-    && hasOwn(node, 'key')
-    && hasOwn(node, 'ref')
+    && hasOwn('type', node)
+    && hasOwn('key', node)
+    && hasOwn('ref', node)
     && hasOwn(node, 'instance')
-    && hasOwn(node, 'rendered');
+    && hasOwn('rendered', node);
 }
 
 export function debugNode(node, indentLength = 2, options = {}) {
