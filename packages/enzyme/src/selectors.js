@@ -409,7 +409,7 @@ export function reduceTreeBySelector(selector, root) {
        *    to determine if a selector node applies or not.
        */
       if (token.type === SELECTOR) {
-        const predicate = buildPredicateFromToken(token, root);
+        const predicate = buildPredicateFromToken(root, token);
         results = results.concat(treeFilter(root, predicate));
       } else {
         // We can assume there always all previously matched tokens since selectors
@@ -428,11 +428,11 @@ export function reduceTreeBySelector(selector, root) {
             break;
           // The ~ combinator
           case GENERAL_SIBLING:
-            results = matchGeneralSibling(results, predicate, root);
+            results = matchGeneralSibling(predicate, results, root);
             break;
           // The > combinator
           case CHILD:
-            results = matchDirectChild(results, predicate);
+            results = matchDirectChild(predicate, results);
             break;
           // The ' ' (whitespace) combinator
           case DESCENDANT: {
