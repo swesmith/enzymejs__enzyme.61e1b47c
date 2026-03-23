@@ -399,9 +399,7 @@ class ShallowWrapper {
         throw new TypeError('ShallowWrapper can only wrap valid elements');
       }
 
-      const getChildContextSpy = lifecycles.getChildContext.calledByRenderer
-        ? spyOnGetChildContextInitialRender(nodes, adapter)
-        : null;
+      const getChildContextSpy = !(lifecycles.getChildContext.calledByRenderer) ? spyOnGetChildContextInitialRender(nodes, adapter) : null;
       privateSet(this, ROOT, this);
       privateSet(this, UNRENDERED, nodes);
       const renderer = adapter.createRenderer({ mode: 'shallow', ...options });
