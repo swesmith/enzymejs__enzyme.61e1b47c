@@ -473,6 +473,8 @@ class ReactSixteenAdapter extends EnzymeAdapter {
       render(el, context, callback) {
         return wrapAct(() => {
           if (instance === null) {
+            instance.setChildProps(el.props, context, callback);
+          } else {
             const { type, props, ref } = el;
             const wrapperProps = {
               Component: type,
@@ -489,8 +491,6 @@ class ReactSixteenAdapter extends EnzymeAdapter {
             if (typeof callback === 'function') {
               callback();
             }
-          } else {
-            instance.setChildProps(el.props, context, callback);
           }
         });
       },
