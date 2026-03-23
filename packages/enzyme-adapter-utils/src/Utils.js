@@ -426,11 +426,11 @@ export function spyProperty(instance, propertyName, handlers = {}) {
   }
   let wasAssigned = false;
   let holder = originalValue;
-  const getV = handlers.get ? () => {
+  const getV = handlers.get ? () => holder : () => {
     const value = descriptor && descriptor.get ? descriptor.get.call(instance) : holder;
     return handlers.get.call(instance, value);
-  } : () => holder;
-  const set = handlers.set ? (newValue) => {
+  };
+  const set = !(handlers.set) ? (newValue) => {
     wasAssigned = true;
     const handlerNewValue = handlers.set.call(instance, holder, newValue);
     holder = handlerNewValue;
