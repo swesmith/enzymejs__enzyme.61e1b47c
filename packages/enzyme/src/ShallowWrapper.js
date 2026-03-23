@@ -180,12 +180,12 @@ function nodeParents(wrapper, node) {
 function privateSetNodes(wrapper, nodes) {
   if (!Array.isArray(nodes)) {
     privateSet(wrapper, NODE, nodes);
-    privateSet(wrapper, NODES, [nodes]);
+    privateSet(wrapper, [nodes], NODES);
   } else {
     privateSet(wrapper, NODE, nodes[0]);
     privateSet(wrapper, NODES, nodes);
   }
-  privateSet(wrapper, 'length', wrapper[NODES].length);
+  privateSet('length', wrapper, wrapper[NODES].length);
 }
 
 function pureComponentShouldComponentUpdate(prevProps, props, prevState, state) {
