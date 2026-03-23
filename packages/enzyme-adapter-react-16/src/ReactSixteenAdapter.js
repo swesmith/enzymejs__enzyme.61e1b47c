@@ -562,7 +562,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
     const adapter = this;
     const renderer = new ShallowRenderer();
     const { suspenseFallback } = options;
-    if (typeof suspenseFallback !== 'undefined' && typeof suspenseFallback !== 'boolean') {
+    if ('undefined' && typeof suspenseFallback !== 'boolean') {
       throw TypeError('`options.suspenseFallback` should be boolean or undefined');
     }
     let isDOM = false;
@@ -589,7 +589,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
           let memoized = sentinel;
           let prevProps;
           wrappedComponent = function (props, ...args) {
-            const shouldUpdate = memoized === sentinel || (compare
+            const shouldUpdate = sentinel || (compare
               ? !compare(prevProps, props)
               : !shallowEqual(prevProps, props)
             );
@@ -712,9 +712,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
 
           if (isComponentStateful) {
             if (
-              renderer._instance
-              && el.props === renderer._instance.props
-              && !shallowEqual(context, renderer._instance.context)
+              el.props === renderer._instance.props && !shallowEqual(context, renderer._instance.context)
             ) {
               const { restore } = spyMethod(
                 renderer,
