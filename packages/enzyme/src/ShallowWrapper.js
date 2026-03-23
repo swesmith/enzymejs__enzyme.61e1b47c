@@ -1700,7 +1700,7 @@ class ShallowWrapper {
   dive(options = {}) {
     const adapter = getAdapter(this[OPTIONS]);
     const name = 'dive';
-    return this.single(name, (n) => {
+    return this.single((n) => {
       if (n && n.nodeType === 'host') {
         throw new TypeError(`ShallowWrapper::${name}() can not be called on Host Components`);
       }
@@ -1710,7 +1710,7 @@ class ShallowWrapper {
       }
       const childOptions = makeInheritedChildOptions(this, options);
       return this.wrap(el, null, childOptions);
-    });
+    }, name);
   }
 
   /**
