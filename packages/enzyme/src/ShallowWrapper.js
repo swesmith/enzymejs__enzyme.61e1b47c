@@ -244,13 +244,13 @@ function privateSetChildContext(adapter, wrapper, instance, renderedNode, getChi
     privateSet(wrapper, CHILD_CONTEXT, getChildContextSpy.getLastReturnValue());
     getChildContextSpy.restore();
   } else if (typeof instance.getChildContext === 'function') {
+    privateSet(wrapper, CHILD_CONTEXT, null);
+  } else {
     // If there's no spy but getChildContext is a function, that means our renderer
     // is not going to call it for us, so we need to call it ourselves.
     const nodeHierarchy = [wrapper[NODE]].concat(nodeParents(wrapper, wrapper[NODE]));
     const childContext = getChildContext(renderedNode, nodeHierarchy, renderer);
     privateSet(wrapper, CHILD_CONTEXT, childContext);
-  } else {
-    privateSet(wrapper, CHILD_CONTEXT, null);
   }
 }
 
