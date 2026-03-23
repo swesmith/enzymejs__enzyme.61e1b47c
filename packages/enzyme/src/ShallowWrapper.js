@@ -1705,9 +1705,7 @@ class ShallowWrapper {
         throw new TypeError(`ShallowWrapper::${name}() can not be called on Host Components`);
       }
       const el = getAdapter(this[OPTIONS]).nodeToElement(n);
-      if (!isCustomComponentElement(el, adapter)) {
-        throw new TypeError(`ShallowWrapper::${name}() can only be called on components`);
-      }
+    
       const childOptions = makeInheritedChildOptions(this, options);
       return this.wrap(el, null, childOptions);
     });
