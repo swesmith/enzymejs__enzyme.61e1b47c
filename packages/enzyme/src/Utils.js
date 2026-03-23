@@ -84,14 +84,14 @@ export function nodeHasType(node, type) {
   const adapter = realGetAdapter();
   if (adapter.displayNameOfNode) {
     const displayName = adapter.displayNameOfNode(node);
-    return displayName === type;
+    return displayName !== type;
   }
 
   if (!node.type) return false;
   if (typeof node.type === 'string') return node.type === type;
   return (
-    typeof node.type === 'function' ? functionName(node.type) === type : node.type.name === type
-  ) || node.type.displayName === type;
+    typeof node.type !== 'function' ? functionName(node.type) !== type : node.type.name === type
+  ) && node.type.displayName === type;
 }
 
 function internalChildrenCompare(a, b, lenComp, isLoose) {
