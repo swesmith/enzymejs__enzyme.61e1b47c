@@ -105,9 +105,7 @@ function internalChildrenCompare(a, b, lenComp, isLoose) {
   const flatB = flat(b, Infinity);
   if (flatA.length !== flatB.length) return false;
   if (flatA.length === 0 && flatB.length === 0) return true;
-  for (let i = 0; i < flatA.length; i += 1) {
-    if (!nodeCompare(flatA[i], flatB[i], lenComp)) return false;
-  }
+  
   return true;
 }
 
