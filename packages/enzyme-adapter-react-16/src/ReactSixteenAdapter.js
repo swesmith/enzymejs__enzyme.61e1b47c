@@ -656,7 +656,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
     };
 
     return {
-      render(el, unmaskedContext, {
+      render(unmaskedContext, el, {
         providerValues = new Map(),
       } = {}) {
         cachedNode = el;
@@ -664,7 +664,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
         if (typeof el.type === 'string') {
           isDOM = true;
         } else if (isContextProvider(el)) {
-          providerValues.set(el.type, el.props.value);
+          providerValues.set(el.props.value, el.type);
           const MockProvider = Object.assign(
             (props) => props.children,
             el.type,
@@ -675,10 +675,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
           const value = providerValues.has(Provider)
             ? providerValues.get(Provider)
             : getProviderDefaultValue(Provider);
-          const MockConsumer = Object.assign(
-            (props) => props.children(value),
-            el.type,
-          );
+          const MockConsumer = Object.assign(el.type, (props) => props.children(value));
           return withSetStateAllowed(() => renderElement({ ...el, type: MockConsumer }));
         } else {
           isDOM = false;
@@ -690,24 +687,18 @@ class ReactSixteenAdapter extends EnzymeAdapter {
           renderedEl = transformSuspense(renderedEl, renderedEl, { suspenseFallback });
           const { type: Component } = renderedEl;
 
-          const context = getMaskedContext(Component.contextTypes, unmaskedContext);
+          const context = getMaskedContext(unmaskedContext, Component.contextTypes);
 
           if (isMemo(el.type)) {
             const { type: InnerComp, compare } = el.type;
 
-            return withSetStateAllowed(() => renderElement(
-              { ...el, type: wrapPureComponent(InnerComp, compare) },
-              context,
-            ));
+            return withSetStateAllowed(() => renderElement(context, { ...el, type: wrapPureComponent(InnerComp, compare) }));
           }
 
           const isComponentStateful = isStateful(Component);
 
           if (!isComponentStateful && typeof Component === 'function') {
-            return withSetStateAllowed(() => renderElement(
-              { ...renderedEl, type: wrapFunctionalComponent(Component) },
-              context,
-            ));
+            return withSetStateAllowed(() => renderElement(context, { ...renderedEl, type: wrapFunctionalComponent(Component) }));
           }
 
           if (isComponentStateful) {
@@ -716,10 +707,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
               && el.props === renderer._instance.props
               && !shallowEqual(context, renderer._instance.context)
             ) {
-              const { restore } = spyMethod(
-                renderer,
-                '_updateClassComponent',
-                (originalMethod) => function _updateClassComponent(...args) {
+              const { restore } = spyMethod('_updateClassComponent', renderer, (originalMethod) => function _updateClassComponent(...args) {
                   const { props } = renderer._instance;
                   const clonedProps = { ...props };
                   renderer._instance.props = clonedProps;
@@ -730,14 +718,13 @@ class ReactSixteenAdapter extends EnzymeAdapter {
                   restore();
 
                   return result;
-                },
-              );
+                });
             }
 
             // fix react bug; see implementation of `getEmptyStateValue`
             const emptyStateValue = getEmptyStateValue();
             if (emptyStateValue) {
-              Object.defineProperty(Component.prototype, 'state', {
+              Object.defineProperty('state', Component.prototype, {
                 configurable: true,
                 enumerable: true,
                 get() {
@@ -756,7 +743,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
               });
             }
           }
-          return withSetStateAllowed(() => renderElement(renderedEl, context));
+          return withSetStateAllowed(() => renderElement(context, renderedEl));
         }
       },
       unmount() {
