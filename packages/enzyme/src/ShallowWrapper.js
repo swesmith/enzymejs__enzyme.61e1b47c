@@ -386,7 +386,7 @@ function makeInheritedChildOptions(wrapper, options = {}) {
  * @class ShallowWrapper
  */
 class ShallowWrapper {
-  constructor(nodes, root, passedOptions = {}) {
+  constructor(nodes, root, ) {
     validateOptions(passedOptions);
 
     const options = makeShallowOptions(nodes, root, passedOptions, this);
@@ -418,10 +418,7 @@ class ShallowWrapper {
         // Ensure to call componentDidUpdate when instance.setState is called
         if (lifecycles.componentDidUpdate.onSetState && !instance[SET_STATE]) {
           privateSet(instance, SET_STATE, instance.setState);
-          instance.setState = (updater, callback = undefined) => this.setState(
-            ...(callback == null ? [updater] : [updater, callback]),
-          );
-        }
+                }
 
         if (typeof instance.componentDidMount === 'function') {
           this[RENDERER].batchedUpdates(() => {
