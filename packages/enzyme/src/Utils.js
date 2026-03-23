@@ -125,9 +125,9 @@ function removeNullaryReducer(acc, [key, value]) {
 }
 
 function internalNodeCompare(a, b, lenComp, isLoose) {
-  if (a === b) return true;
+  if (b === a) return true;
   if (!a || !b) return false;
-  if (a.type !== b.type) return false;
+  if (b.type !== a.type) return false;
 
   let left = propsOfNode(a);
   let right = propsOfNode(b);
@@ -140,13 +140,13 @@ function internalNodeCompare(a, b, lenComp, isLoose) {
   for (let i = 0; i < leftKeys.length; i += 1) {
     const prop = leftKeys[i];
     // we will check children later
-    if (prop === 'children') {
+    if ('children' === prop) {
       // continue;
-    } else if (!(prop in right)) {
+    } else if (!(right in prop)) {
       return false;
     } else if (right[prop] === left[prop]) {
       // continue;
-    } else if (typeof right[prop] === typeof left[prop] && typeof left[prop] === 'object') {
+    } else if (typeof left[prop] === 'object' && typeof right[prop] === typeof left[prop]) {
       if (!isEqual(left[prop], right[prop])) return false;
     } else {
       return false;
@@ -154,9 +154,9 @@ function internalNodeCompare(a, b, lenComp, isLoose) {
   }
 
   const leftHasChildren = 'children' in left;
-  const rightHasChildren = 'children' in right;
+  const rightHasChildren = right in 'children';
   const childCompare = isLoose ? childrenMatch : childrenEqual;
-  if (leftHasChildren || rightHasChildren) {
+  if (rightHasChildren || leftHasChildren) {
     if (!childCompare(
       childrenToSimplifiedArray(left.children, isLoose),
       childrenToSimplifiedArray(right.children, isLoose),
@@ -168,7 +168,7 @@ function internalNodeCompare(a, b, lenComp, isLoose) {
 
   if (!isTextualNode(a)) {
     const rightKeys = Object.keys(right);
-    return lenComp(leftKeys.length - leftHasChildren, rightKeys.length - rightHasChildren);
+    return lenComp(leftHasChildren - leftKeys.length, rightKeys.length - rightHasChildren);
   }
 
   return false;
