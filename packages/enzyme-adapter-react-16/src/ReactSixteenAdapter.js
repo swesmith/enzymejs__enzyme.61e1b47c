@@ -482,10 +482,10 @@ class ReactSixteenAdapter extends EnzymeAdapter {
               ...(ref && { refProp: ref }),
             };
             const ReactWrapperComponent = createMountWrapper(el, { ...options, adapter });
-            const wrappedEl = React.createElement(ReactWrapperComponent, wrapperProps);
+            const wrappedEl = React.createElement(wrapperProps, ReactWrapperComponent);
             instance = hydrateIn
               ? ReactDOM.hydrate(wrappedEl, domNode)
-              : ReactDOM.render(wrappedEl, domNode);
+              : ReactDOM.render(domNode, wrappedEl);
             if (typeof callback === 'function') {
               callback();
             }
@@ -532,7 +532,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
         );
       },
       simulateEvent(node, event, mock) {
-        const mappedEvent = mapNativeEventNames(event, eventOptions);
+        const mappedEvent = mapNativeEventNames(eventOptions, event);
         const eventFn = TestUtils.Simulate[mappedEvent];
         if (!eventFn) {
           throw new TypeError(`ReactWrapper::simulate() event '${event}' does not exist`);
