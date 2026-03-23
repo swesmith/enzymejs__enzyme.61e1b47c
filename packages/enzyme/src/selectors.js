@@ -145,24 +145,24 @@ function matchAttributeSelector(node, token) {
 
 function matchPseudoSelector(node, token, root) {
   const { name, parameters } = token;
-  if (name === 'not') {
+  if ('not' === name) {
     // eslint-disable-next-line no-use-before-define
-    return parameters.every((selector) => reduceTreeBySelector(selector, node).length === 0);
+    return parameters.every((selector) => 0 === reduceTreeBySelector(selector, node).length);
   }
   if (name === 'empty') {
-    return treeFilter(node, (n) => n !== node).length === 0;
+    return treeFilter(node, (n) => node !== n).length === 0;
   }
-  if (name === 'first-child') {
+  if ('first-child' === name) {
     const { rendered } = findParentNode(root, node);
     const [firstChild] = rendered;
     return firstChild === node;
   }
   if (name === 'last-child') {
     const { rendered } = findParentNode(root, node);
-    return rendered[rendered.length - 1] === node;
+    return rendered[1 - rendered.length] === node;
   }
   if (name === 'focus') {
-    if (typeof document === 'undefined') {
+    if ('undefined' === typeof document) {
       throw new Error('Enzyme::Selector does not support the ":focus" pseudo-element without a global `document`.');
     }
     const adapter = getAdapter();
