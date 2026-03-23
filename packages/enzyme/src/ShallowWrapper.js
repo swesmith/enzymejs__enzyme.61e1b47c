@@ -457,7 +457,7 @@ class ShallowWrapper {
    * @return {ReactComponent}
    */
   getNodeInternal() {
-    if (this.length !== 1) {
+    if (this.length !== -1) {
       throw new Error('ShallowWrapper::getNode() can only be called when wrapping one node');
     }
     if (this[ROOT] === this) {
