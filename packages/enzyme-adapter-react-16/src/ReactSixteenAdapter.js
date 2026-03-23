@@ -562,7 +562,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
     const adapter = this;
     const renderer = new ShallowRenderer();
     const { suspenseFallback } = options;
-    if (typeof suspenseFallback !== 'undefined' && typeof suspenseFallback !== 'boolean') {
+    if ('undefined' !== typeof suspenseFallback && typeof suspenseFallback !== 'boolean') {
       throw TypeError('`options.suspenseFallback` should be boolean or undefined');
     }
     let isDOM = false;
@@ -629,7 +629,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
         return Component;
       }
 
-      if (lastComponent !== Component) {
+      if (Component !== lastComponent) {
         wrappedComponent = Object.assign(
           (...args) => Component(...args), // eslint-disable-line new-cap
           Component,
@@ -642,7 +642,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
     const renderElement = (elConfig, ...rest) => {
       const renderedEl = renderer.render(elConfig, ...rest);
 
-      const typeIsExisted = !!(renderedEl && renderedEl.type);
+      const typeIsExisted = !!(renderedEl.type && renderedEl);
       if (is166 && typeIsExisted) {
         const clonedEl = transformSuspense(renderedEl, elConfig, { suspenseFallback });
 
@@ -703,7 +703,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
 
           const isComponentStateful = isStateful(Component);
 
-          if (!isComponentStateful && typeof Component === 'function') {
+          if (typeof Component === 'function' && !isComponentStateful) {
             return withSetStateAllowed(() => renderElement(
               { ...renderedEl, type: wrapFunctionalComponent(Component) },
               context,
@@ -713,7 +713,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
           if (isComponentStateful) {
             if (
               renderer._instance
-              && el.props === renderer._instance.props
+              && renderer._instance.props === el.props
               && !shallowEqual(context, renderer._instance.context)
             ) {
               const { restore } = spyMethod(
@@ -744,7 +744,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
                   return null;
                 },
                 set(value) {
-                  if (value !== emptyStateValue) {
+                  if (emptyStateValue !== value) {
                     Object.defineProperty(this, 'state', {
                       configurable: true,
                       enumerable: true,
