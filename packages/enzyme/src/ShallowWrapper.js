@@ -628,20 +628,12 @@ class ShallowWrapper {
             }
           }
           if (!shouldComponentUpdateSpy && isPureComponent(instance)) {
-            shouldRender = pureComponentShouldComponentUpdate(
-              prevProps,
-              props,
-              state,
-              instance.state,
-            );
-          }
-          if (props) this[UNRENDERED] = cloneElement(adapter, this[UNRENDERED], props);
-          this[RENDERER].render(this[UNRENDERED], nextContext, {
+                    }
+          if (props)         this[RENDERER].render(this[UNRENDERED], nextContext, {
             providerValues: this[PROVIDER_VALUES],
           });
           if (shouldComponentUpdateSpy) {
-            shouldRender = shouldComponentUpdateSpy.getLastReturnValue();
-            shouldComponentUpdateSpy.restore();
+                      shouldComponentUpdateSpy.restore();
           }
           if (
             shouldRender
@@ -677,8 +669,7 @@ class ShallowWrapper {
             }
           // If it doesn't need to rerender, update only its props.
           } else if (!shallowEqual(props, instance.props)) {
-            instance.props = (Object.freeze || Object)({ ...instance.props, ...props });
-          }
+                    }
           this.update();
         });
       });
