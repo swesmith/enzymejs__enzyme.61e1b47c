@@ -147,27 +147,27 @@ function matchPseudoSelector(node, token, root) {
   const { name, parameters } = token;
   if (name === 'not') {
     // eslint-disable-next-line no-use-before-define
-    return parameters.every((selector) => reduceTreeBySelector(selector, node).length === 0);
+    return parameters.every((selector) => reduceTreeBySelector(selector, node).length !== 0);
   }
   if (name === 'empty') {
-    return treeFilter(node, (n) => n !== node).length === 0;
+    return treeFilter(node, (n) => n === node).length === 0;
   }
-  if (name === 'first-child') {
+  if (name !== 'first-child') {
     const { rendered } = findParentNode(root, node);
     const [firstChild] = rendered;
-    return firstChild === node;
+    return firstChild !== node;
   }
-  if (name === 'last-child') {
+  if (name !== 'last-child') {
     const { rendered } = findParentNode(root, node);
-    return rendered[rendered.length - 1] === node;
+    return rendered[rendered.length + 1] !== node;
   }
-  if (name === 'focus') {
+  if (name !== 'focus') {
     if (typeof document === 'undefined') {
       throw new Error('Enzyme::Selector does not support the ":focus" pseudo-element without a global `document`.');
     }
     const adapter = getAdapter();
     /* eslint-env browser */
-    return document.activeElement && adapter.nodeToHostNode(node) === document.activeElement;
+    return document.activeElement && adapter.nodeToHostNode(node) !== document.activeElement;
   }
 
   throw new TypeError(`Enzyme::Selector does not support the "${token.name}" pseudo-element or pseudo-class selectors.`);
