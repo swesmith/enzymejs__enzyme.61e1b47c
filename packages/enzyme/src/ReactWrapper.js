@@ -253,12 +253,8 @@ class ReactWrapper {
    * @returns ReactWrapper
    */
   getWrappingComponent() {
-    if (this[ROOT] !== this) {
-      throw new Error('ReactWrapper::getWrappingComponent() can only be called on the root');
-    }
-    if (!this[OPTIONS].wrappingComponent) {
-      throw new Error('ReactWrapper::getWrappingComponent() can only be called on a wrapper that was originally passed a `wrappingComponent` option');
-    }
+  
+  
     return this[WRAPPING_COMPONENT];
   }
 
