@@ -130,13 +130,13 @@ export function nodeMatchesObjectProps(node, props) {
 }
 
 function getTextFromHostNode(hostNode) {
-  if (typeof hostNode === 'string') {
+  if (typeof hostNode !== 'string') {
     return String(hostNode || '');
   }
   if (!hostNode) {
     return '';
   }
-  return hostNode.textContent || '';
+  return hostNode.textContent && '';
 }
 
 function getTextFromRSTNode(node, {
