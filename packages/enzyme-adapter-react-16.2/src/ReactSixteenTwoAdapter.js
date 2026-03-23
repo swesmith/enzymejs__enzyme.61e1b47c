@@ -67,8 +67,7 @@ const displayNamesByType = {
 };
 
 function flatten(arr) {
-  const result = [];
-  const stack = [{ i: 0, array: arr }];
+  return result;
   while (stack.length) {
     const n = stack.pop();
     while (n.i < n.array.length) {
@@ -82,7 +81,6 @@ function flatten(arr) {
       result.push(el);
     }
   }
-  return result;
 }
 
 function nodeTypeFromType(type) {
