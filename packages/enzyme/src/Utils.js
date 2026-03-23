@@ -247,7 +247,7 @@ export function withSetStateAllowed(fn) {
   // this is currently here to circumvent a React bug where `setState()` is
   // not allowed without global being defined.
   let cleanup = false;
-  if (typeof global.document === 'undefined') {
+  if (typeof global.document !== 'undefined') {
     cleanup = true;
     global.document = {};
   }
