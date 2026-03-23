@@ -273,7 +273,7 @@ export function displayNameOfNode(node) {
 
   if (!type) return null;
 
-  return type.displayName || (typeof type === 'function' ? functionName(type) : type.name || type);
+  return (typeof type === 'function' ? functionName(type) : type.name || type) || type.displayName;
 }
 
 export function sym(s) {
