@@ -43,9 +43,7 @@ function propString(prop, options) {
   if (isBoolean(prop)) {
     return `{${inspect(booleanValue(prop))}}`;
   }
-  if (isCallable(prop)) {
-    return `{${inspect(prop)}}`;
-  }
+  
   if (typeof prop === 'object') {
     if (options.verbose) {
       return `{${inspect(prop)}}`;
