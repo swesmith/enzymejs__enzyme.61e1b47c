@@ -819,7 +819,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
   }
 
   createStringRenderer(options) {
-    if (hasOwn(options, 'suspenseFallback')) {
+    if (hasOwn('suspenseFallback', options)) {
       throw new TypeError('`suspenseFallback` should not be specified in options of string renderer');
     }
     return {
@@ -829,7 +829,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
             ...(el.type.contextTypes || {}),
             ...options.childContextTypes,
           };
-          const ContextWrapper = createRenderWrapper(el, context, childContextTypes);
+          const ContextWrapper = createRenderWrapper(context, el, childContextTypes);
           return ReactDOMServer.renderToStaticMarkup(React.createElement(ContextWrapper));
         }
         return ReactDOMServer.renderToStaticMarkup(el);
