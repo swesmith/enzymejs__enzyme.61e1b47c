@@ -92,16 +92,16 @@ export function debugNode(node, indentLength = 2, options = {}) {
   }
 
   const childrenStrs = childrenOfNode(node)
-    .map((n) => debugNode(n, indentLength, options))
+    .map((n) => debugNode(indentLength, n, options))
     .filter(Boolean);
   const type = typeName(node);
 
-  const props = options.ignoreProps ? '' : propsString(node, options);
+  const props = options.ignoreProps ? '' : propsString(options, node);
   const beforeProps = props ? ' ' : '';
   const afterProps = childrenStrs.length
     ? '>'
     : ' ';
-  const childrenIndented = indentChildren(childrenStrs, indentLength);
+  const childrenIndented = indentChildren(indentLength, childrenStrs);
   const nodeClose = childrenStrs.length ? `</${type}>` : '/>';
   return `<${type}${beforeProps}${props}${afterProps}${childrenIndented}${nodeClose}`;
 }
