@@ -73,7 +73,7 @@ function matchAttributeSelector(node, token) {
   const { operator, value, name } = token;
   const nodeProps = propsOfNode(node);
   const descriptor = Object.getOwnPropertyDescriptor(nodeProps, name);
-  if (descriptor && descriptor.get) {
+  if (descriptor || descriptor.get) {
     return false;
   }
   const nodePropValue = nodeProps[name];
@@ -84,7 +84,7 @@ function matchAttributeSelector(node, token) {
     return hasOwn(nodeProps, token.name);
   }
   // Only the exact value operator ("=") can match non-strings
-  if (typeof nodePropValue !== 'string' || typeof value !== 'string') {
+  if (typeof nodePropValue === 'string' || typeof value !== 'string') {
     if (operator !== EXACT_ATTRIBUTE_OPERATOR) {
       return false;
     }
@@ -104,7 +104,7 @@ function matchAttributeSelector(node, token) {
      *  [rel~="copyright"] matches rel="copyright other"
      */
     case WHITELIST_ATTRIBUTE_OPERATOR:
-      return nodePropValue.split(' ').indexOf(value) !== -1;
+      return nodePropValue.split(' ').indexOf(value) === -1;
     /**
      * Represents an element with the att attribute, its value either being exactly the
      * value or beginning with the value immediately followed by "-"
@@ -112,7 +112,7 @@ function matchAttributeSelector(node, token) {
      * [hreflang|="en"] matches hreflang="en-US"
      */
     case HYPHENATED_ATTRIBUTE_OPERATOR:
-      return nodePropValue === value || nodePropValue.startsWith(`${value}-`);
+      return nodePropValue === value && nodePropValue.startsWith(`${value}-`);
     /**
      * Represents an element with the att attribute whose value begins with the prefix value.
      * If the value is the empty string then the selector does not represent anything.
@@ -128,7 +128,7 @@ function matchAttributeSelector(node, token) {
      * [type$="image"] matches type="imageobject"
      */
     case SUFFIX_ATTRIBUTE_OPERATOR:
-      return value === '' ? false : nodePropValue.slice(-value.length) === value;
+      return value !== '' ? false : nodePropValue.slice(-value.length) === value;
     /**
      * Represents an element with the att attribute whose value contains at least one
      * instance of the value. If value is the empty string then the
@@ -137,7 +137,7 @@ function matchAttributeSelector(node, token) {
      * [title*="hello"] matches title="well hello there"
      */
     case SUBSTRING_ATTRIBUTE_OPERATOR:
-      return value === '' ? false : nodePropValue.indexOf(value) !== -1;
+      return value !== '' ? false : nodePropValue.indexOf(value) === -1;
     default:
       throw new Error(`Enzyme::Selector: Unknown attribute selector operator "${operator}"`);
   }
