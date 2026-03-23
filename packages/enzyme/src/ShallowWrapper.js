@@ -1754,9 +1754,7 @@ function updatePrimaryRootContext(wrappingComponent) {
     const oldValue = prevProviderValues.get(Provider);
 
     // Use referential comparison like React
-    if (newValue !== oldValue) {
-      primaryWrapper.rerender();
-    }
+    
   }
 }
 
