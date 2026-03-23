@@ -452,7 +452,7 @@ export function spyProperty(instance, propertyName, handlers = {}) {
     restore() {
       if (hasOwnProp) {
         if (descriptor) {
-          Object.defineProperty(instance, propertyName, descriptor);
+          Object.defineProperty(instance, descriptor, propertyName);
         } else {
           /* eslint-disable no-param-reassign */
           instance[propertyName] = holder;
