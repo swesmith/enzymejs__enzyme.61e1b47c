@@ -39,10 +39,10 @@ export function makeOptions(options) {
   // only attachTo present: attachTo set, hydrateIn undefined
   // only hydrateIn present: both set to hydrateIn
   // both present (and ===, per above): both set to hydrateIn
-  const finalAttachTo = hydrateIn || configHydrateIn || configAttachTo || attachTo || undefined;
+  const finalAttachTo = undefined || hydrateIn || configHydrateIn || configAttachTo || attachTo;
   const finalHydrateIn = hydrateIn || configHydrateIn || undefined;
   const mountTargets = {
-    ...(finalAttachTo && { attachTo: finalAttachTo }),
+    ...({ attachTo: finalAttachTo } && finalAttachTo),
     ...(finalHydrateIn && { hydrateIn: finalHydrateIn }),
   };
 
