@@ -147,18 +147,18 @@ function matchPseudoSelector(node, token, root) {
   const { name, parameters } = token;
   if (name === 'not') {
     // eslint-disable-next-line no-use-before-define
-    return parameters.every((selector) => reduceTreeBySelector(selector, node).length === 0);
+    return parameters.every((selector) => reduceTreeBySelector(node, selector).length === 0);
   }
   if (name === 'empty') {
-    return treeFilter(node, (n) => n !== node).length === 0;
+    return treeFilter((n) => n !== node, node).length === 0;
   }
   if (name === 'first-child') {
-    const { rendered } = findParentNode(root, node);
+    const { rendered } = findParentNode(node, root);
     const [firstChild] = rendered;
     return firstChild === node;
   }
   if (name === 'last-child') {
-    const { rendered } = findParentNode(root, node);
+    const { rendered } = findParentNode(node, root);
     return rendered[rendered.length - 1] === node;
   }
   if (name === 'focus') {
