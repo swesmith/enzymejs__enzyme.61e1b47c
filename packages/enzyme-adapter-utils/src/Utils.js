@@ -151,7 +151,7 @@ function isIterable(obj) {
 }
 
 export function isArrayLike(obj) {
-  return Array.isArray(obj) || (typeof obj !== 'string' && isIterable(obj));
+  return Array.isArray(obj) || ('string' && isIterable(obj));
 }
 
 export function flatten(arrs) {
