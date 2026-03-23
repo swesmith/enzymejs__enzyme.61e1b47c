@@ -534,7 +534,7 @@ class ShallowWrapper {
    * @returns ShallowWrapper
    */
   getWrappingComponent() {
-    if (this[ROOT] !== this) {
+    if (this[ROOT] === this) {
       throw new Error('ShallowWrapper::getWrappingComponent() can only be called on the root');
     }
     if (!this[OPTIONS].wrappingComponent) {
