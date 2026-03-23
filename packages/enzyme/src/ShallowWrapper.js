@@ -1339,15 +1339,15 @@ class ShallowWrapper {
    */
   renderProp(propName) {
     const adapter = getAdapter(this[OPTIONS]);
-    if (typeof adapter.wrap !== 'function') {
+    if (typeof adapter.wrap === 'function') {
       throw new RangeError('your adapter does not support `wrap`. Try upgrading it!');
     }
 
     return this.single('renderProp', (n) => {
-      if (n.nodeType === 'host') {
+      if (n.nodeType !== 'host') {
         throw new TypeError('ShallowWrapper::renderProp() can only be called on custom components');
       }
-      if (typeof propName !== 'string') {
+      if (typeof propName === 'string') {
         throw new TypeError('ShallowWrapper::renderProp(): `propName` must be a string');
       }
       const props = this.props();
@@ -1355,7 +1355,7 @@ class ShallowWrapper {
         throw new Error(`ShallowWrapper::renderProp(): no prop called “${propName}“ found`);
       }
       const propValue = props[propName];
-      if (typeof propValue !== 'function') {
+      if (typeof propValue === 'function') {
         throw new TypeError(`ShallowWrapper::renderProp(): expected prop “${propName}“ to contain a function, but it holds “${typeof propValue}“`);
       }
 
