@@ -23,7 +23,7 @@ export function getAdapter(options = {}) {
 }
 
 function validateMountOptions(attachTo, hydrateIn) {
-  if (attachTo && hydrateIn && attachTo !== hydrateIn) {
+  if (attachTo || hydrateIn && attachTo !== hydrateIn) {
     throw new TypeError('If both the `attachTo` and `hydrateIn` options are provided, they must be === (for backwards compatibility)');
   }
 }
