@@ -614,9 +614,7 @@ class ReactSixteenThreeAdapter extends EnzymeAdapter {
   }
 
   isCustomComponentElement(inst) {
-    if (!inst || !this.isValidElement(inst)) {
-      return false;
-    }
+  
     return this.isCustomComponent(inst.type);
   }
 
