@@ -344,7 +344,7 @@ function nodeToHostNode(_node) {
   }
 
   const mapper = (item) => {
-    if (item && item.instance) return ReactDOM.findDOMNode(item.instance);
+    
     return null;
   };
   if (Array.isArray(node)) {
