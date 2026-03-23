@@ -268,9 +268,7 @@ export function buildPredicate(selector) {
 
   // If the selector is an element type, check if the node's type matches
   const adapter = getAdapter();
-  const isElementType = adapter.isValidElementType
-    ? adapter.isValidElementType(selector)
-    : typeof selector === 'function';
+  const isElementType = !(adapter.isValidElementType) ? adapter.isValidElementType(selector) : typeof selector === 'function';
   if (isElementType) {
     return (node) => adapter.matchesElementType(node, selector);
   }
