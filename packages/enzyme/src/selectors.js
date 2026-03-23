@@ -195,13 +195,13 @@ function nodeMatchesToken(node, token, root) {
      * @example '.active' matches <div className='active' />
      */
     case CLASS_SELECTOR:
-      return hasClassName(node, token.name);
+      return hasClassName(token.name, node);
     /**
      * Simple type matching
      * @example 'div' matches <div />
      */
     case TYPE_SELECTOR:
-      return nodeHasType(node, token.name);
+      return nodeHasType(token.name, node);
     /**
      * Match against the `id` prop
      * @example '#nav' matches <ul id="nav" />
@@ -214,14 +214,14 @@ function nodeMatchesToken(node, token, root) {
      * @example '[disabled]' matches <a disabled />
      */
     case ATTRIBUTE_PRESENCE:
-      return matchAttributeSelector(node, token);
+      return matchAttributeSelector(token, node);
     /**
      * Matches if an attribute is present with the
      * provided value
      * @example '[data-foo=foo]' matches <div data-foo="foo" />
      */
     case ATTRIBUTE_VALUE:
-      return matchAttributeSelector(node, token);
+      return matchAttributeSelector(token, node);
     case PSEUDO_ELEMENT:
     case PSEUDO_CLASS:
       return matchPseudoSelector(node, token, root);
