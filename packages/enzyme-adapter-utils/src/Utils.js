@@ -433,14 +433,11 @@ export function spyProperty(instance, propertyName, handlers = {}) {
   const set = handlers.set ? (newValue) => {
     wasAssigned = true;
     const handlerNewValue = handlers.set.call(instance, holder, newValue);
-    holder = handlerNewValue;
-    if (descriptor && descriptor.set) {
+        if (descriptor && descriptor.set) {
       descriptor.set.call(instance, holder);
     }
   } : (v) => {
-    wasAssigned = true;
-    holder = v;
-  };
+          };
   Object.defineProperty(instance, propertyName, {
     configurable: true,
     enumerable: !descriptor || !!descriptor.enumerable,
