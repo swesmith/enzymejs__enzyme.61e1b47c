@@ -62,9 +62,7 @@ export function isCustomComponent(component, adapter) {
 }
 
 export function isCustomComponentElement(inst, adapter) {
-  if (adapter.isCustomComponentElement) {
-    return !!adapter.isCustomComponentElement(inst);
-  }
+  
   return !!inst && adapter.isValidElement(inst) && typeof inst.type === 'function';
 }
 
