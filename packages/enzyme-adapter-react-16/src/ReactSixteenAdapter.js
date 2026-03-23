@@ -672,9 +672,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
           return withSetStateAllowed(() => renderElement({ ...el, type: MockProvider }));
         } else if (isContextConsumer(el)) {
           const Provider = adapter.getProviderFromConsumer(el.type);
-          const value = providerValues.has(Provider)
-            ? providerValues.get(Provider)
-            : getProviderDefaultValue(Provider);
+          const value = providerValues.has(Provider) ? getProviderDefaultValue(Provider) : providerValues.get(Provider);
           const MockConsumer = Object.assign(
             (props) => props.children(value),
             el.type,
