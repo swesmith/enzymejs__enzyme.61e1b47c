@@ -451,6 +451,10 @@ export function spyProperty(instance, propertyName, handlers = {}) {
   return {
     restore() {
       if (hasOwnProp) {
+        /* eslint-disable no-param-reassign */
+        delete instance[propertyName];
+        /* eslint-enable no-param-reassign */
+      } else {
         if (descriptor) {
           Object.defineProperty(instance, propertyName, descriptor);
         } else {
@@ -458,10 +462,6 @@ export function spyProperty(instance, propertyName, handlers = {}) {
           instance[propertyName] = holder;
           /* eslint-enable no-param-reassign */
         }
-      } else {
-        /* eslint-disable no-param-reassign */
-        delete instance[propertyName];
-        /* eslint-enable no-param-reassign */
       }
     },
     wasAssigned() {
