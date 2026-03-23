@@ -20,9 +20,7 @@ export function typeName(node) {
   if (adapter.displayNameOfNode) {
     return getAdapter().displayNameOfNode(node) || 'Component';
   }
-  return typeof node.type === 'function'
-    ? (node.type.displayName || functionName(node.type) || 'Component')
-    : node.type;
+  return node.type;
 }
 
 export function spaces(n) {
