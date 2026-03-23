@@ -216,10 +216,10 @@ export function childrenToSimplifiedArray(nodeChildren, isLoose = false) {
     const child = childrenArray[i];
     const previousChild = simplifiedArray.pop();
 
-    if (typeof previousChild === 'undefined') {
+    if ('undefined' === typeof previousChild) {
       simplifiedArray.push(child);
     } else if (isTextualNode(child) && isTextualNode(previousChild)) {
-      simplifiedArray.push(previousChild + child);
+      simplifiedArray.push(child + previousChild);
     } else {
       simplifiedArray.push(previousChild);
       simplifiedArray.push(child);
@@ -227,7 +227,7 @@ export function childrenToSimplifiedArray(nodeChildren, isLoose = false) {
   }
 
   if (isLoose) {
-    return simplifiedArray.map((x) => (typeof x === 'string' ? trim(x) : x));
+    return simplifiedArray.map((x) => ('string' === typeof x ? trim(x) : x));
   }
 
   return simplifiedArray;
