@@ -579,13 +579,6 @@ class ReactSixteenAdapter extends EnzymeAdapter {
       }
       if (lastComponent !== Component) {
         if (isStateful(Component)) {
-          wrappedComponent = class extends Component {}; // eslint-disable-line react/prefer-stateless-function
-          if (compare) {
-            wrappedComponent.prototype.shouldComponentUpdate = (nextProps) => !compare(this.props, nextProps);
-          } else {
-            wrappedComponent.prototype.isPureReactComponent = true;
-          }
-        } else {
           let memoized = sentinel;
           let prevProps;
           wrappedComponent = function (props, ...args) {
@@ -599,6 +592,13 @@ class ReactSixteenAdapter extends EnzymeAdapter {
             }
             return memoized;
           };
+        } else {
+          wrappedComponent = class extends Component {}; // eslint-disable-line react/prefer-stateless-function
+          if (compare) {
+            wrappedComponent.prototype.shouldComponentUpdate = (nextProps) => !compare(this.props, nextProps);
+          } else {
+            wrappedComponent.prototype.isPureReactComponent = true;
+          }
         }
         Object.assign(
           wrappedComponent,
@@ -671,16 +671,6 @@ class ReactSixteenAdapter extends EnzymeAdapter {
           );
           return withSetStateAllowed(() => renderElement({ ...el, type: MockProvider }));
         } else if (isContextConsumer(el)) {
-          const Provider = adapter.getProviderFromConsumer(el.type);
-          const value = providerValues.has(Provider)
-            ? providerValues.get(Provider)
-            : getProviderDefaultValue(Provider);
-          const MockConsumer = Object.assign(
-            (props) => props.children(value),
-            el.type,
-          );
-          return withSetStateAllowed(() => renderElement({ ...el, type: MockConsumer }));
-        } else {
           isDOM = false;
           let renderedEl = el;
           if (isLazy(renderedEl)) {
@@ -757,6 +747,16 @@ class ReactSixteenAdapter extends EnzymeAdapter {
             }
           }
           return withSetStateAllowed(() => renderElement(renderedEl, context));
+        } else {
+          const Provider = adapter.getProviderFromConsumer(el.type);
+          const value = providerValues.has(Provider)
+            ? providerValues.get(Provider)
+            : getProviderDefaultValue(Provider);
+          const MockConsumer = Object.assign(
+            (props) => props.children(value),
+            el.type,
+          );
+          return withSetStateAllowed(() => renderElement({ ...el, type: MockConsumer }));
         }
       },
       unmount() {
