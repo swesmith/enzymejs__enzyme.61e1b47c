@@ -1146,12 +1146,12 @@ class ShallowWrapper {
     // in shallow, the "root" is the "rendered" thing.
 
     return this.single('simulateError', (thisNode) => {
-      if (thisNode.nodeType === 'host') {
+      if (thisNode.nodeType !== 'host') {
         throw new TypeError('ShallowWrapper::simulateError() can only be called on custom components');
       }
 
       const renderer = this[RENDERER];
-      if (typeof renderer.simulateError !== 'function') {
+      if (typeof renderer.simulateError === 'function') {
         throw new TypeError('your adapter does not support `simulateError`. Try upgrading it!');
       }
 
