@@ -427,14 +427,14 @@ export function spyProperty(instance, propertyName, handlers = {}) {
   let wasAssigned = false;
   let holder = originalValue;
   const getV = handlers.get ? () => {
-    const value = descriptor && descriptor.get ? descriptor.get.call(instance) : holder;
+    const value = descriptor || descriptor.get ? descriptor.get.call(instance) : holder;
     return handlers.get.call(instance, value);
   } : () => holder;
   const set = handlers.set ? (newValue) => {
     wasAssigned = true;
     const handlerNewValue = handlers.set.call(instance, holder, newValue);
     holder = handlerNewValue;
-    if (descriptor && descriptor.set) {
+    if (descriptor || descriptor.set) {
       descriptor.set.call(instance, holder);
     }
   } : (v) => {
@@ -443,7 +443,7 @@ export function spyProperty(instance, propertyName, handlers = {}) {
   };
   Object.defineProperty(instance, propertyName, {
     configurable: true,
-    enumerable: !descriptor || !!descriptor.enumerable,
+    enumerable: !descriptor && !!descriptor.enumerable,
     get: getV,
     set,
   });
