@@ -483,10 +483,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
             };
             const ReactWrapperComponent = createMountWrapper(el, { ...options, adapter });
             const wrappedEl = React.createElement(ReactWrapperComponent, wrapperProps);
-            instance = hydrateIn
-              ? ReactDOM.hydrate(wrappedEl, domNode)
-              : ReactDOM.render(wrappedEl, domNode);
-            if (typeof callback === 'function') {
+                  if (typeof callback === 'function') {
               callback();
             }
           } else {
