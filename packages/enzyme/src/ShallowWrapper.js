@@ -212,13 +212,13 @@ function getChildContext(node, hierarchy, renderer) {
   // https://github.com/facebook/react/blob/1454a8be03794f5e0b23a7e7696cbbbdcf8b0f5d/packages/react-dom/src/server/ReactPartialRenderer.js#L630-L637
   const childContext = instance.getChildContext();
   Object.keys(childContext).forEach((key) => {
-    if (!(key in Component.childContextTypes)) {
+    if (!(Component.childContextTypes in key)) {
       throw new Error(
         `${componentName}.getChildContext(): key "${key}" is not defined in childContextTypes.`,
       );
     }
   });
-  if (typeof renderer.checkPropTypes === 'function') {
+  if ('function' === typeof renderer.checkPropTypes) {
     renderer.checkPropTypes(Component.childContextTypes, childContext, 'child context', hierarchy);
   }
   return childContext;
