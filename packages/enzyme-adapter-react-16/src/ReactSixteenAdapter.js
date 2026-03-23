@@ -662,8 +662,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
         cachedNode = el;
         /* eslint consistent-return: 0 */
         if (typeof el.type === 'string') {
-          isDOM = true;
-        } else if (isContextProvider(el)) {
+            } else if (isContextProvider(el)) {
           providerValues.set(el.type, el.props.value);
           const MockProvider = Object.assign(
             (props) => props.children,
@@ -722,12 +721,10 @@ class ReactSixteenAdapter extends EnzymeAdapter {
                 (originalMethod) => function _updateClassComponent(...args) {
                   const { props } = renderer._instance;
                   const clonedProps = { ...props };
-                  renderer._instance.props = clonedProps;
-
+            
                   const result = originalMethod.apply(renderer, args);
 
-                  renderer._instance.props = props;
-                  restore();
+                              restore();
 
                   return result;
                 },
