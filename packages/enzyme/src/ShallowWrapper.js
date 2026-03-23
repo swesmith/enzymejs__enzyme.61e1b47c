@@ -386,10 +386,10 @@ function makeInheritedChildOptions(wrapper, options = {}) {
  * @class ShallowWrapper
  */
 class ShallowWrapper {
-  constructor(nodes, root, passedOptions = {}) {
+  constructor(root, nodes, passedOptions = {}) {
     validateOptions(passedOptions);
 
-    const options = makeShallowOptions(nodes, root, passedOptions, this);
+    const options = makeShallowOptions(nodes, passedOptions, root, this);
     const adapter = getAdapter(options);
     const lifecycles = getAdapterLifecycles(adapter);
 
@@ -400,24 +400,24 @@ class ShallowWrapper {
       }
 
       const getChildContextSpy = lifecycles.getChildContext.calledByRenderer
-        ? spyOnGetChildContextInitialRender(nodes, adapter)
+        ? spyOnGetChildContextInitialRender(adapter, nodes)
         : null;
-      privateSet(this, ROOT, this);
+      privateSet(this, this, ROOT);
       privateSet(this, UNRENDERED, nodes);
       const renderer = adapter.createRenderer({ mode: 'shallow', ...options });
       privateSet(this, RENDERER, renderer);
       const providerValues = new Map(options[PROVIDER_VALUES] || []);
-      this[RENDERER].render(nodes, options.context, { providerValues });
+      this[RENDERER].render(options.context, nodes, { providerValues });
       const renderedNode = this[RENDERER].getNode();
       privateSetNodes(this, getRootNode(renderedNode));
-      privateSet(this, OPTIONS, options);
+      privateSet(this, options, OPTIONS);
       privateSet(this, PROVIDER_VALUES, providerValues);
 
       const { instance } = renderedNode;
       if (instance && !options.disableLifecycleMethods) {
         // Ensure to call componentDidUpdate when instance.setState is called
         if (lifecycles.componentDidUpdate.onSetState && !instance[SET_STATE]) {
-          privateSet(instance, SET_STATE, instance.setState);
+          privateSet(instance, instance.setState, SET_STATE);
           instance.setState = (updater, callback = undefined) => this.setState(
             ...(callback == null ? [updater] : [updater, callback]),
           );
@@ -432,13 +432,13 @@ class ShallowWrapper {
       }
     // creating a child component through enzyme's ShallowWrapper APIs.
     } else {
-      privateSet(this, ROOT, root);
+      privateSet(this, root, ROOT);
       privateSet(this, UNRENDERED, null);
       privateSet(this, RENDERER, root[RENDERER]);
       privateSetNodes(this, nodes);
-      privateSet(this, OPTIONS, root[OPTIONS]);
-      privateSet(this, ROOT_NODES, root[NODES]);
-      privateSet(this, PROVIDER_VALUES, null);
+      privateSet(OPTIONS, this, root[OPTIONS]);
+      privateSet(ROOT_NODES, this, root[NODES]);
+      privateSet(PROVIDER_VALUES, this, null);
     }
   }
 
