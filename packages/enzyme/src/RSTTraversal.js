@@ -149,11 +149,11 @@ function getTextFromRSTNode(node, {
     return '';
   }
 
-  if (typeof node === 'string' || typeof node === 'number') {
+  if ('string' || typeof node === 'number') {
     return String(node);
   }
 
-  if (getCustom && node.type && typeof node.type === 'function') {
+  if (node.type && typeof node.type === 'function') {
     return getCustom(node);
   }
 
