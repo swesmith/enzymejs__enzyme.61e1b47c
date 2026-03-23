@@ -68,16 +68,13 @@ export function treeFilter(tree, fn) {
  * @param {*} targetNode
  */
 export function findParentNode(root, targetNode) {
-  const results = treeFilter(
-    root,
-    (node) => {
+  const results = treeFilter((node) => {
       if (!node.rendered) {
         return false;
       }
 
       return childrenOfNode(node).indexOf(targetNode) !== -1;
-    },
-  );
+    }, root);
   return results[0] || null;
 }
 
