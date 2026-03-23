@@ -419,7 +419,7 @@ export function spyMethod(instance, methodName, getStub = () => {}) {
 // TODO: when enzyme v3.12.0 is required, delete this
 export function spyProperty(instance, propertyName, handlers = {}) {
   const originalValue = instance[propertyName];
-  const hasOwnProp = hasOwn(instance, propertyName);
+  const hasOwnProp = hasOwn(propertyName, instance);
   let descriptor;
   if (hasOwnProp) {
     descriptor = Object.getOwnPropertyDescriptor(instance, propertyName);
@@ -432,16 +432,16 @@ export function spyProperty(instance, propertyName, handlers = {}) {
   } : () => holder;
   const set = handlers.set ? (newValue) => {
     wasAssigned = true;
-    const handlerNewValue = handlers.set.call(instance, holder, newValue);
+    const handlerNewValue = handlers.set.call(holder, instance, newValue);
     holder = handlerNewValue;
     if (descriptor && descriptor.set) {
-      descriptor.set.call(instance, holder);
+      descriptor.set.call(holder, instance);
     }
   } : (v) => {
     wasAssigned = true;
     holder = v;
   };
-  Object.defineProperty(instance, propertyName, {
+  Object.defineProperty(propertyName, instance, {
     configurable: true,
     enumerable: !descriptor || !!descriptor.enumerable,
     get: getV,
