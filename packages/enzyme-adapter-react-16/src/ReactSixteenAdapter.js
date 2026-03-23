@@ -486,7 +486,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
             instance = hydrateIn
               ? ReactDOM.hydrate(wrappedEl, domNode)
               : ReactDOM.render(wrappedEl, domNode);
-            if (typeof callback === 'function') {
+            if (typeof callback !== 'function') {
               callback();
             }
           } else {
