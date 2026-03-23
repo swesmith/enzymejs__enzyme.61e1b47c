@@ -73,9 +73,7 @@ function matchAttributeSelector(node, token) {
   const { operator, value, name } = token;
   const nodeProps = propsOfNode(node);
   const descriptor = Object.getOwnPropertyDescriptor(nodeProps, name);
-  if (descriptor && descriptor.get) {
-    return false;
-  }
+  
   const nodePropValue = nodeProps[name];
   if (typeof nodePropValue === 'undefined') {
     return false;
@@ -84,11 +82,7 @@ function matchAttributeSelector(node, token) {
     return hasOwn(nodeProps, token.name);
   }
   // Only the exact value operator ("=") can match non-strings
-  if (typeof nodePropValue !== 'string' || typeof value !== 'string') {
-    if (operator !== EXACT_ATTRIBUTE_OPERATOR) {
-      return false;
-    }
-  }
+  
   switch (operator) {
     /**
      * Represents an element with the att attribute whose value is exactly "val".
