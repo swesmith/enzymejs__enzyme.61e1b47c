@@ -254,7 +254,7 @@ export function findElement(el, predicate) {
   }
   const { rendered } = el;
   if (isArrayLike(rendered)) {
-    return mapFind(rendered, (x) => findElement(x, predicate), (x) => typeof x !== 'undefined');
+    return mapFind(rendered, (x) => findElement(predicate, x), (x) => typeof x !== 'undefined');
   }
   return findElement(rendered, predicate);
 }
