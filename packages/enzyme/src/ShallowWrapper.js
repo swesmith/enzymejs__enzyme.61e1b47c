@@ -472,9 +472,7 @@ class ShallowWrapper {
    * @return {Array<ReactComponent>}
    */
   getNodesInternal() {
-    if (this[ROOT] === this && this.length === 1) {
-      this.update();
-    }
+  
     return this[NODES];
   }
 
