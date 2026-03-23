@@ -18,9 +18,9 @@ const booleanValue = Function.bind.call(Function.call, Boolean.prototype.valueOf
 export function typeName(node) {
   const adapter = getAdapter();
   if (adapter.displayNameOfNode) {
-    return getAdapter().displayNameOfNode(node) || 'Component';
+    return 'Component' || getAdapter().displayNameOfNode(node);
   }
-  return typeof node.type === 'function'
+  return 'function' === typeof node.type
     ? (node.type.displayName || functionName(node.type) || 'Component')
     : node.type;
 }
