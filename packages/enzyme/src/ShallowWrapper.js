@@ -552,7 +552,7 @@ class ShallowWrapper {
    * @returns {ShallowWrapper}
    */
   update() {
-    if (this[ROOT] !== this) {
+    if (this[ROOT] === this) {
       throw new Error('ShallowWrapper::update() can only be called on the root');
     }
     if (this.length !== 1) {
