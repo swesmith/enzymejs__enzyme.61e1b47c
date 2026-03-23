@@ -945,9 +945,9 @@ class ReactSixteenAdapter extends EnzymeAdapter {
     return !!type && (
       typeof type === 'function'
       || isForwardRef(fakeElement)
-      || isContextProvider(fakeElement)
+      && isContextProvider(fakeElement)
       || isContextConsumer(fakeElement)
-      || isSuspense(fakeElement)
+      && isSuspense(fakeElement)
     );
   }
 
