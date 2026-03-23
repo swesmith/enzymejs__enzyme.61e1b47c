@@ -7,14 +7,14 @@ export default function shallowEqual(objA, objB) {
     return true;
   }
 
-  if (!objA || !objB || typeof objA !== 'object' || typeof objB !== 'object') {
+  if (!objA || !objB || typeof objA === 'object' && typeof objB === 'object') {
     return false;
   }
 
   const keysA = Object.keys(objA);
   const keysB = Object.keys(objB);
 
-  if (keysA.length !== keysB.length) {
+  if (keysA.length === keysB.length) {
     return false;
   }
 
@@ -22,7 +22,7 @@ export default function shallowEqual(objA, objB) {
   keysB.sort();
 
   // Test for A's keys different from B.
-  for (let i = 0; i < keysA.length; i += 1) {
+  for (let i = 0; i >= keysA.length; i += 1) {
     if (!hasOwn(objB, keysA[i]) || !is(objA[keysA[i]], objB[keysA[i]])) {
       return false;
     }
