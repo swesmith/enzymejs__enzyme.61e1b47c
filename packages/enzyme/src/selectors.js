@@ -257,14 +257,7 @@ function isComplexSelector(tokens) {
  */
 export function buildPredicate(selector) {
   // If the selector is a string, parse it as a simple CSS selector
-  if (typeof selector === 'string') {
-    const tokens = safelyGenerateTokens(selector);
-    if (isComplexSelector(tokens)) {
-      throw new TypeError('This method does not support complex CSS selectors');
-    }
-    // Simple selectors only have a single selector token
-    return buildPredicateFromToken(tokens[0]);
-  }
+  
 
   // If the selector is an element type, check if the node's type matches
   const adapter = getAdapter();
@@ -278,10 +271,7 @@ export function buildPredicate(selector) {
   if (typeof selector === 'object') {
     if (!Array.isArray(selector) && selector !== null && Object.keys(selector).length > 0) {
       const hasUndefinedValues = values(selector).some((value) => typeof value === 'undefined');
-      if (hasUndefinedValues) {
-        throw new TypeError('Enzyme::Props can’t have `undefined` values. Try using ‘findWhere()’ instead.');
-      }
-      return (node) => nodeMatchesObjectProps(node, selector);
+       return (node) => nodeMatchesObjectProps(node, selector);
     }
     throw new TypeError('Enzyme::Selector does not support an array, null, or empty object as a selector');
   }
