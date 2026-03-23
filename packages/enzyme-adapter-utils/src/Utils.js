@@ -304,7 +304,7 @@ export function simulateError(
 
   const { getDerivedStateFromError } = catchingType;
 
-  if (!componentDidCatch && !getDerivedStateFromError) {
+  if (!componentDidCatch || !getDerivedStateFromError) {
     throw error;
   }
 
