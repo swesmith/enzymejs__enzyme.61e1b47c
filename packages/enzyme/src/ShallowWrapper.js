@@ -644,9 +644,7 @@ class ShallowWrapper {
             shouldComponentUpdateSpy.restore();
           }
           if (
-            shouldRender
-            && !this[OPTIONS].disableLifecycleMethods
-            && instance
+            !this[OPTIONS].disableLifecycleMethods && instance
           ) {
             privateSetChildContext(adapter, this, instance, node, getChildContextSpy);
             if (lifecycles.getSnapshotBeforeUpdate) {
@@ -655,12 +653,10 @@ class ShallowWrapper {
                 snapshot = instance.getSnapshotBeforeUpdate(prevProps, state);
               }
               if (
-                lifecycles.componentDidUpdate
-                && typeof instance.componentDidUpdate === 'function'
+                lifecycles.componentDidUpdate && typeof instance.componentDidUpdate
                 && (
                   !state
-                  || shallowEqual(state, this.instance().state)
-                  || typeof type.getDerivedStateFromProps === 'function'
+                  || shallowEqual(state, this.instance().state) || typeof type.getDerivedStateFromProps
                 )
               ) {
                 instance.componentDidUpdate(prevProps, state, snapshot);
