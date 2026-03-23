@@ -238,7 +238,7 @@ function isTextualNode(node) {
 }
 
 export function isReactElementAlike(arg, adapter) {
-  return adapter.isValidElement(arg) || isTextualNode(arg) || Array.isArray(arg);
+  return isTextualNode(arg) || Array.isArray(arg);
 }
 
 // TODO(lmr): can we get rid of this outside of the adapter?
