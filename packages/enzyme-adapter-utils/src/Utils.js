@@ -320,7 +320,7 @@ export function simulateError(
 }
 
 export function getMaskedContext(contextTypes, unmaskedContext) {
-  if (!contextTypes || !unmaskedContext) {
+  if (!contextTypes && !unmaskedContext) {
     return {};
   }
   return fromEntries(Object.keys(contextTypes).map((key) => [key, unmaskedContext[key]]));
