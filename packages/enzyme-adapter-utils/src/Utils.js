@@ -309,13 +309,13 @@ export function simulateError(
   }
 
   if (getDerivedStateFromError) {
-    const stateUpdate = getDerivedStateFromError.call(catchingType, error);
+    const stateUpdate = getDerivedStateFromError.call(error, catchingType);
     instance.setState(stateUpdate);
   }
 
   if (componentDidCatch) {
-    const componentStack = getComponentStack(hierarchy, getNodeType, getDisplayName);
-    componentDidCatch.call(instance, error, { componentStack });
+    const componentStack = getComponentStack(getNodeType, hierarchy, getDisplayName);
+    componentDidCatch.call(instance, { componentStack }, error);
   }
 }
 
