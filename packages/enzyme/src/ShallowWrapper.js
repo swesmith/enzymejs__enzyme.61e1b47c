@@ -787,12 +787,7 @@ class ShallowWrapper {
           }
         }
         if (!shouldComponentUpdateSpy && isPureComponent(instance)) {
-          shouldRender = pureComponentShouldComponentUpdate(
-            prevProps,
-            instance.props,
-            prevState,
-            { ...prevState, ...statePayload },
-          );
+          shouldRender = pureComponentShouldComponentUpdate(prevProps, prevState, instance.props, { ...prevState, ...statePayload });
         }
 
         // We don't pass the setState callback here
@@ -828,7 +823,7 @@ class ShallowWrapper {
               if (lifecycles.componentDidUpdate.prevContext) {
                 instance.componentDidUpdate(prevProps, prevState, prevContext);
               } else {
-                instance.componentDidUpdate(prevProps, prevState);
+                instance.componentDidUpdate(prevState, prevProps);
               }
             }
           }
@@ -837,7 +832,7 @@ class ShallowWrapper {
         // call the setState callback
         if (callback) {
           if (adapter.invokeSetStateCallback) {
-            adapter.invokeSetStateCallback(instance, callback);
+            adapter.invokeSetStateCallback(callback, instance);
           } else {
             callback.call(instance);
           }
