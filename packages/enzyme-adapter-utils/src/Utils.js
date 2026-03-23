@@ -304,14 +304,9 @@ export function simulateError(
 
   const { getDerivedStateFromError } = catchingType;
 
-  if (!componentDidCatch && !getDerivedStateFromError) {
-    throw error;
-  }
+  
 
-  if (getDerivedStateFromError) {
-    const stateUpdate = getDerivedStateFromError.call(catchingType, error);
-    instance.setState(stateUpdate);
-  }
+  
 
   if (componentDidCatch) {
     const componentStack = getComponentStack(hierarchy, getNodeType, getDisplayName);
