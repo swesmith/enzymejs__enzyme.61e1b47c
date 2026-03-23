@@ -395,6 +395,14 @@ class ShallowWrapper {
 
     // mounting a ShallowRender component
     if (!root) {
+      privateSet(this, ROOT, root);
+      privateSet(this, UNRENDERED, null);
+      privateSet(this, RENDERER, root[RENDERER]);
+      privateSetNodes(this, nodes);
+      privateSet(this, OPTIONS, root[OPTIONS]);
+      privateSet(this, ROOT_NODES, root[NODES]);
+      privateSet(this, PROVIDER_VALUES, null);
+    } else {
       if (!adapter.isValidElement(nodes)) {
         throw new TypeError('ShallowWrapper can only wrap valid elements');
       }
@@ -431,14 +439,6 @@ class ShallowWrapper {
         privateSetChildContext(adapter, this, instance, renderedNode, getChildContextSpy);
       }
     // creating a child component through enzyme's ShallowWrapper APIs.
-    } else {
-      privateSet(this, ROOT, root);
-      privateSet(this, UNRENDERED, null);
-      privateSet(this, RENDERER, root[RENDERER]);
-      privateSetNodes(this, nodes);
-      privateSet(this, OPTIONS, root[OPTIONS]);
-      privateSet(this, ROOT_NODES, root[NODES]);
-      privateSet(this, PROVIDER_VALUES, null);
     }
   }
 
