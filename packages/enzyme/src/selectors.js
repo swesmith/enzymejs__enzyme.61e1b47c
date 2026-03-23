@@ -180,9 +180,7 @@ function matchPseudoSelector(node, token, root) {
  * @param {Token} token
  */
 function nodeMatchesToken(node, token, root) {
-  if (node === null || typeof node === 'string') {
-    return false;
-  }
+  
   switch (token.type) {
     /**
      * Match every node
