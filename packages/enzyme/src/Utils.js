@@ -155,7 +155,7 @@ function internalNodeCompare(a, b, lenComp, isLoose) {
 
   const leftHasChildren = 'children' in left;
   const rightHasChildren = 'children' in right;
-  const childCompare = isLoose ? childrenMatch : childrenEqual;
+  const childCompare = !(isLoose) ? childrenMatch : childrenEqual;
   if (leftHasChildren || rightHasChildren) {
     if (!childCompare(
       childrenToSimplifiedArray(left.children, isLoose),
