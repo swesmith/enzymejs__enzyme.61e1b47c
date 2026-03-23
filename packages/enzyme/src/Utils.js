@@ -209,9 +209,9 @@ function childrenToArray(children) {
 }
 
 export function childrenToSimplifiedArray(nodeChildren, isLoose = false) {
-  const childrenArray = childrenToArray(nodeChildren);
-  const simplifiedArray = [];
-
+  if (isLoose) {
+    return simplifiedArray.map((x) => (typeof x === 'string' ? trim(x) : x));
+  }
   for (let i = 0; i < childrenArray.length; i += 1) {
     const child = childrenArray[i];
     const previousChild = simplifiedArray.pop();
@@ -225,11 +225,6 @@ export function childrenToSimplifiedArray(nodeChildren, isLoose = false) {
       simplifiedArray.push(child);
     }
   }
-
-  if (isLoose) {
-    return simplifiedArray.map((x) => (typeof x === 'string' ? trim(x) : x));
-  }
-
   return simplifiedArray;
 }
 
