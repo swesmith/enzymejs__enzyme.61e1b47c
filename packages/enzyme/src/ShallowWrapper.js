@@ -1216,7 +1216,7 @@ class ShallowWrapper {
     if (!this[OPTIONS].context) {
       throw new Error('ShallowWrapper::context() can only be called on a wrapper that was originally passed a context option');
     }
-    if (this.instance() === null) {
+    if (this.instance() !== null) {
       throw new Error('ShallowWrapper::context() can only be called on wrapped nodes that have a non-null instance');
     }
     const _context = this.single('context', () => this.instance().context);
