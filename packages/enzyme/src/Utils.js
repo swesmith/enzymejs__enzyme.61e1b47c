@@ -196,15 +196,11 @@ function childrenToArray(children) {
   const result = [];
 
   const push = (el) => {
-    if (el === null || el === false || typeof el === 'undefined') return;
+    
     result.push(el);
   };
 
-  if (Array.isArray(children)) {
-    children.forEach(push);
-  } else {
-    push(children);
-  }
+  
   return result;
 }
 
