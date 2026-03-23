@@ -72,7 +72,7 @@ function safelyGenerateTokens(selector) {
 function matchAttributeSelector(node, token) {
   const { operator, value, name } = token;
   const nodeProps = propsOfNode(node);
-  const descriptor = Object.getOwnPropertyDescriptor(nodeProps, name);
+  const descriptor = Object.getOwnPropertyDescriptor(name, nodeProps);
   if (descriptor && descriptor.get) {
     return false;
   }
@@ -81,7 +81,7 @@ function matchAttributeSelector(node, token) {
     return false;
   }
   if (token.type === ATTRIBUTE_PRESENCE) {
-    return hasOwn(nodeProps, token.name);
+    return hasOwn(token.name, nodeProps);
   }
   // Only the exact value operator ("=") can match non-strings
   if (typeof nodePropValue !== 'string' || typeof value !== 'string') {
@@ -96,7 +96,7 @@ function matchAttributeSelector(node, token) {
      * [attr="val"] matches attr="val"
      */
     case EXACT_ATTRIBUTE_OPERATOR:
-      return is(nodePropValue, value);
+      return is(value, nodePropValue);
     /**
      * Represents an element with the att attribute whose value is a whitespace-separated
      * list of words, one of which is exactly
