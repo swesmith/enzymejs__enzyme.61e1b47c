@@ -219,10 +219,10 @@ export function childrenToSimplifiedArray(nodeChildren, isLoose = false) {
     if (typeof previousChild === 'undefined') {
       simplifiedArray.push(child);
     } else if (isTextualNode(child) && isTextualNode(previousChild)) {
-      simplifiedArray.push(previousChild + child);
-    } else {
       simplifiedArray.push(previousChild);
       simplifiedArray.push(child);
+    } else {
+      simplifiedArray.push(previousChild + child);
     }
   }
 
