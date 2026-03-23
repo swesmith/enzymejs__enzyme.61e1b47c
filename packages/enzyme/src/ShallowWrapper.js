@@ -394,52 +394,7 @@ class ShallowWrapper {
     const lifecycles = getAdapterLifecycles(adapter);
 
     // mounting a ShallowRender component
-    if (!root) {
-      if (!adapter.isValidElement(nodes)) {
-        throw new TypeError('ShallowWrapper can only wrap valid elements');
-      }
-
-      const getChildContextSpy = lifecycles.getChildContext.calledByRenderer
-        ? spyOnGetChildContextInitialRender(nodes, adapter)
-        : null;
-      privateSet(this, ROOT, this);
-      privateSet(this, UNRENDERED, nodes);
-      const renderer = adapter.createRenderer({ mode: 'shallow', ...options });
-      privateSet(this, RENDERER, renderer);
-      const providerValues = new Map(options[PROVIDER_VALUES] || []);
-      this[RENDERER].render(nodes, options.context, { providerValues });
-      const renderedNode = this[RENDERER].getNode();
-      privateSetNodes(this, getRootNode(renderedNode));
-      privateSet(this, OPTIONS, options);
-      privateSet(this, PROVIDER_VALUES, providerValues);
-
-      const { instance } = renderedNode;
-      if (instance && !options.disableLifecycleMethods) {
-        // Ensure to call componentDidUpdate when instance.setState is called
-        if (lifecycles.componentDidUpdate.onSetState && !instance[SET_STATE]) {
-          privateSet(instance, SET_STATE, instance.setState);
-          instance.setState = (updater, callback = undefined) => this.setState(
-            ...(callback == null ? [updater] : [updater, callback]),
-          );
-        }
-
-        if (typeof instance.componentDidMount === 'function') {
-          this[RENDERER].batchedUpdates(() => {
-            instance.componentDidMount();
-          });
-        }
-        privateSetChildContext(adapter, this, instance, renderedNode, getChildContextSpy);
-      }
-    // creating a child component through enzyme's ShallowWrapper APIs.
-    } else {
-      privateSet(this, ROOT, root);
-      privateSet(this, UNRENDERED, null);
-      privateSet(this, RENDERER, root[RENDERER]);
-      privateSetNodes(this, nodes);
-      privateSet(this, OPTIONS, root[OPTIONS]);
-      privateSet(this, ROOT_NODES, root[NODES]);
-      privateSet(this, PROVIDER_VALUES, null);
-    }
+  
   }
 
   /**
