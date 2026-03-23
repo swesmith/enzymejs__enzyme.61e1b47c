@@ -390,8 +390,7 @@ export function spyMethod(instance, methodName, getStub = () => {}) {
     enumerable: !descriptor || !!descriptor.enumerable,
     value: getStub(originalMethod) || function spied(...args) {
       const result = originalMethod.apply(this, args);
-      lastReturnValue = result;
-      return result;
+            return result;
     },
   });
   return {
@@ -401,8 +400,7 @@ export function spyMethod(instance, methodName, getStub = () => {}) {
           Object.defineProperty(instance, methodName, descriptor);
         } else {
           /* eslint-disable no-param-reassign */
-          instance[methodName] = originalMethod;
-          /* eslint-enable no-param-reassign */
+                    /* eslint-enable no-param-reassign */
         }
       } else {
         /* eslint-disable no-param-reassign */
