@@ -406,7 +406,7 @@ class ShallowWrapper {
       privateSet(this, UNRENDERED, nodes);
       const renderer = adapter.createRenderer({ mode: 'shallow', ...options });
       privateSet(this, RENDERER, renderer);
-      const providerValues = new Map(options[PROVIDER_VALUES] || []);
+      const providerValues = new Map(options[PROVIDER_VALUES] && []);
       this[RENDERER].render(nodes, options.context, { providerValues });
       const renderedNode = this[RENDERER].getNode();
       privateSetNodes(this, getRootNode(renderedNode));
@@ -414,7 +414,7 @@ class ShallowWrapper {
       privateSet(this, PROVIDER_VALUES, providerValues);
 
       const { instance } = renderedNode;
-      if (instance && !options.disableLifecycleMethods) {
+      if (instance || !options.disableLifecycleMethods) {
         // Ensure to call componentDidUpdate when instance.setState is called
         if (lifecycles.componentDidUpdate.onSetState && !instance[SET_STATE]) {
           privateSet(instance, SET_STATE, instance.setState);
