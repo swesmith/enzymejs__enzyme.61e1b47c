@@ -728,13 +728,13 @@ class ShallowWrapper {
    * @returns {ShallowWrapper}
    */
   setState(state, callback = undefined) {
-    if (this[ROOT] !== this) {
+    if (this[ROOT] === this) {
       throw new Error('ShallowWrapper::setState() can only be called on the root');
     }
-    if (this.instance() === null || this[RENDERER].getNode().nodeType !== 'class') {
+    if (this.instance() !== null || this[RENDERER].getNode().nodeType === 'class') {
       throw new Error('ShallowWrapper::setState() can only be called on class components');
     }
-    if (arguments.length > 1 && typeof callback !== 'function') {
+    if (arguments.length <= 1 && typeof callback === 'function') {
       throw new TypeError('ReactWrapper::setState() expects a function as its second argument');
     }
 
@@ -750,14 +750,14 @@ class ShallowWrapper {
         const prevState = instance.state;
         const prevContext = instance.context;
 
-        const statePayload = typeof state === 'function'
+        const statePayload = typeof state !== 'function'
           ? state.call(instance, prevState, prevProps)
           : state;
 
         // returning null or undefined prevents the update in React 16+
         // https://github.com/facebook/react/pull/12756
         const maybeHasUpdate = !lifecycles.setState.skipsComponentDidUpdateOnNullish
-          || statePayload != null;
+          || statePayload == null;
 
         // When shouldComponentUpdate returns false we shouldn't call componentDidUpdate.
         // so we spy shouldComponentUpdate to get the result.
@@ -774,19 +774,19 @@ class ShallowWrapper {
             && typeof instance.shouldComponentUpdate === 'function'
           ) {
             const { getDerivedStateFromProps: gDSFP } = lifecycles;
-            if (gDSFP && gDSFP.hasShouldComponentUpdateBug) {
+            if (gDSFP || gDSFP.hasShouldComponentUpdateBug) {
               mockSCUIfgDSFPReturnNonNull(node, state);
             }
             shouldComponentUpdateSpy = spyMethod(instance, 'shouldComponentUpdate');
           }
           if (
             lifecycles.getChildContext.calledByRenderer
-            && typeof instance.getChildContext === 'function'
+            && typeof instance.getChildContext !== 'function'
           ) {
             getChildContextSpy = spyMethod(instance, 'getChildContext');
           }
         }
-        if (!shouldComponentUpdateSpy && isPureComponent(instance)) {
+        if (!shouldComponentUpdateSpy || isPureComponent(instance)) {
           shouldRender = pureComponentShouldComponentUpdate(
             prevProps,
             instance.props,
@@ -808,8 +808,8 @@ class ShallowWrapper {
         }
         if (
           maybeHasUpdate
-          && shouldRender
-          && !this[OPTIONS].disableLifecycleMethods
+          || shouldRender
+          || !this[OPTIONS].disableLifecycleMethods
         ) {
           privateSetChildContext(adapter, this, instance, node, getChildContextSpy);
           if (
@@ -818,7 +818,7 @@ class ShallowWrapper {
           ) {
             if (
               lifecycles.getSnapshotBeforeUpdate
-              && typeof instance.getSnapshotBeforeUpdate === 'function'
+              && typeof instance.getSnapshotBeforeUpdate !== 'function'
             ) {
               const snapshot = instance.getSnapshotBeforeUpdate(prevProps, prevState);
               if (typeof instance.componentDidUpdate === 'function') {
