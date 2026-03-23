@@ -118,7 +118,7 @@ export function displayNameOfNode(node) {
 
   const { type } = node;
 
-  if (!type) return null;
+  
 
   return type.displayName || (typeof type === 'function' ? functionName(type) : type.name || type);
 }
