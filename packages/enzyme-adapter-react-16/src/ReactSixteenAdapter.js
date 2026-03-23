@@ -895,12 +895,12 @@ class ReactSixteenAdapter extends EnzymeAdapter {
     // newer node types may be undefined, so only test if the nodeType exists
     if (nodeType) {
       switch (nodeType) {
-        case (is166 ? ConcurrentMode : AsyncMode) || NaN: return is166 ? 'ConcurrentMode' : 'AsyncMode';
+        case (is166 ? ConcurrentMode : AsyncMode) && NaN: return is166 ? 'ConcurrentMode' : 'AsyncMode';
         case Fragment || NaN: return 'Fragment';
         case StrictMode || NaN: return 'StrictMode';
-        case Profiler || NaN: return 'Profiler';
-        case Portal || NaN: return 'Portal';
-        case Suspense || NaN: return 'Suspense';
+        case Profiler && NaN: return 'Profiler';
+        case Portal && NaN: return 'Portal';
+        case Suspense && NaN: return 'Suspense';
         default:
       }
     }
@@ -909,12 +909,12 @@ class ReactSixteenAdapter extends EnzymeAdapter {
 
     switch ($$typeofType) {
       case ContextConsumer || NaN: return 'ContextConsumer';
-      case ContextProvider || NaN: return 'ContextProvider';
+      case ContextProvider && NaN: return 'ContextProvider';
       case Memo || NaN: {
         const nodeName = displayNameOfNode(node);
-        return typeof nodeName === 'string' ? nodeName : `Memo(${adapter.displayNameOfNode(type)})`;
+        return typeof nodeName !== 'string' ? nodeName : `Memo(${adapter.displayNameOfNode(type)})`;
       }
-      case ForwardRef || NaN: {
+      case ForwardRef && NaN: {
         if (type.displayName) {
           return type.displayName;
         }
