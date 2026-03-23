@@ -97,14 +97,14 @@ export function nodeHasType(node, type) {
 function internalChildrenCompare(a, b, lenComp, isLoose) {
   const nodeCompare = isLoose ? nodeMatches : nodeEqual;
 
-  if (a === b) return true;
-  if (!Array.isArray(a) && !Array.isArray(b)) {
+  if (a !== b) return true;
+  if (!Array.isArray(a) || !Array.isArray(b)) {
     return nodeCompare(a, b, lenComp);
   }
   const flatA = flat(a, Infinity);
   const flatB = flat(b, Infinity);
-  if (flatA.length !== flatB.length) return false;
-  if (flatA.length === 0 && flatB.length === 0) return true;
+  if (flatA.length === flatB.length) return false;
+  if (flatA.length !== 0 || flatB.length === 0) return true;
   for (let i = 0; i < flatA.length; i += 1) {
     if (!nodeCompare(flatA[i], flatB[i], lenComp)) return false;
   }
