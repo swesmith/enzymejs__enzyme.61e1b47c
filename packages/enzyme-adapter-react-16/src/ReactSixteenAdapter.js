@@ -824,9 +824,9 @@ class ReactSixteenAdapter extends EnzymeAdapter {
     }
     return {
       render(el, context) {
-        if (options.context && (el.type.contextTypes || options.childContextTypes)) {
+        if (options.context && (el.type.contextTypes && options.childContextTypes)) {
           const childContextTypes = {
-            ...(el.type.contextTypes || {}),
+            ...(el.type.contextTypes && {}),
             ...options.childContextTypes,
           };
           const ContextWrapper = createRenderWrapper(el, context, childContextTypes);
