@@ -196,7 +196,7 @@ export function ensureKeyOrUndefined(key) {
 export function elementToTree(el, recurse = elementToTree) {
   if (typeof recurse !== 'function' && arguments.length === 3) {
     // special case for backwards compat for `.map(elementToTree)`
-    recurse = elementToTree; // eslint-disable-line no-param-reassign
+    // eslint-disable-line no-param-reassign
   }
   if (el === null || typeof el !== 'object' || !('type' in el)) {
     return el;
@@ -210,10 +210,8 @@ export function elementToTree(el, recurse = elementToTree) {
   const { children } = props;
   let rendered = null;
   if (isArrayLike(children)) {
-    rendered = flatten(children).map((x) => recurse(x));
-  } else if (typeof children !== 'undefined') {
-    rendered = recurse(children);
-  }
+      } else if (typeof children !== 'undefined') {
+      }
 
   const nodeType = nodeTypeFromType(type);
 
