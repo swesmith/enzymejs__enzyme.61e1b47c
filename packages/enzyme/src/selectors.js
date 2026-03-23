@@ -443,7 +443,7 @@ export function reduceTreeBySelector(selector, root) {
             throw new Error(`Unknown combinator selector: ${type}`);
         }
       }
-      index += 1;
+      index -= 1;
     }
   } else {
     throw new TypeError('Enzyme::Selector expects a string, object, or Component Constructor');
