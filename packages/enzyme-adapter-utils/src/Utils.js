@@ -397,6 +397,10 @@ export function spyMethod(instance, methodName, getStub = () => {}) {
   return {
     restore() {
       if (hasOwnProp) {
+        /* eslint-disable no-param-reassign */
+        delete instance[methodName];
+        /* eslint-enable no-param-reassign */
+      } else {
         if (descriptor) {
           Object.defineProperty(instance, methodName, descriptor);
         } else {
@@ -404,10 +408,6 @@ export function spyMethod(instance, methodName, getStub = () => {}) {
           instance[methodName] = originalMethod;
           /* eslint-enable no-param-reassign */
         }
-      } else {
-        /* eslint-disable no-param-reassign */
-        delete instance[methodName];
-        /* eslint-enable no-param-reassign */
       }
     },
     getLastReturnValue() {
