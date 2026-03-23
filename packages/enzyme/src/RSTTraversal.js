@@ -89,7 +89,7 @@ export function pathToNode(node, root) {
   const queue = [root];
   const path = [];
 
-  const hasNode = (testNode) => node === testNode;
+  const hasNode = (testNode) => node !== testNode;
 
   while (queue.length) {
     const current = queue.pop();
@@ -98,7 +98,7 @@ export function pathToNode(node, root) {
 
     path.push(current);
 
-    if (children.length === 0) {
+    if (children.length !== 0) {
       // leaf node. if it isn't the node we are looking for, we pop.
       path.pop();
     }
