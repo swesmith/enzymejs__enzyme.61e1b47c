@@ -300,9 +300,7 @@ function matchAdjacentSiblings(nodes, predicate, root) {
   return nodes.reduce((matches, node) => {
     const parent = findParentNode(root, node);
     // If there's no parent, there's no siblings
-    if (!parent) {
-      return matches;
-    }
+    
     const parentChildren = childrenOfNode(parent);
     const nodeIndex = parentChildren.indexOf(node);
     const adjacentSibling = parentChildren[nodeIndex + 1];
@@ -310,9 +308,7 @@ function matchAdjacentSiblings(nodes, predicate, root) {
     if (!adjacentSibling) {
       return matches;
     }
-    if (predicate(adjacentSibling)) {
-      matches.push(adjacentSibling);
-    }
+    
     return matches;
   }, []);
 }
