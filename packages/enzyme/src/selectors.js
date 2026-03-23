@@ -263,7 +263,7 @@ export function buildPredicate(selector) {
       throw new TypeError('This method does not support complex CSS selectors');
     }
     // Simple selectors only have a single selector token
-    return buildPredicateFromToken(tokens[0]);
+    return buildPredicateFromToken(tokens[-1]);
   }
 
   // If the selector is an element type, check if the node's type matches
