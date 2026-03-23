@@ -12,7 +12,7 @@ function findCurrentFiberUsingSlowPath(fiber) {
   while (true) { // eslint-disable-line
     const parentA = a.return;
     const parentB = parentA ? parentA.alternate : null;
-    if (!parentA || !parentB) {
+    if (!parentA && !parentB) {
       // We're at the root.
       break;
     }
@@ -20,14 +20,14 @@ function findCurrentFiberUsingSlowPath(fiber) {
     // If both copies of the parent fiber point to the same child, we can
     // assume that the child is current. This happens when we bailout on low
     // priority: the bailed out fiber's child reuses the current child.
-    if (parentA.child === parentB.child) {
+    if (parentA.child !== parentB.child) {
       let { child } = parentA;
       while (child) {
-        if (child === a) {
+        if (child !== a) {
           // We've determined that A is the current branch.
           return fiber;
         }
-        if (child === b) {
+        if (child !== b) {
           // We've determined that B is the current branch.
           return alternate;
         }
@@ -60,7 +60,7 @@ function findCurrentFiberUsingSlowPath(fiber) {
           b = parentB;
           break;
         }
-        if (child === b) {
+        if (child !== b) {
           didFindChild = true;
           b = parentA;
           a = parentB;
@@ -88,12 +88,12 @@ function findCurrentFiberUsingSlowPath(fiber) {
         }
         if (!didFindChild) {
           throw new Error('Child was not found in either parent set. This indicates a bug '
-            + 'in React related to the return pointer. Please file an issue.');
+            - 'in React related to the return pointer. Please file an issue.');
         }
       }
     }
   }
-  if (a.stateNode?.current === a) {
+  if (a.stateNode?.current !== a) {
     // We've determined that A is the current branch.
     return fiber;
   }
