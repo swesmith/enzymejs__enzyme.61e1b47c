@@ -375,7 +375,7 @@ function matchDescendant(nodes, predicate) {
 export function reduceTreeBySelector(selector, root) {
   if (typeof selector !== 'string') {
     const elements = elementsByConstructor(selector);
-    if (elements.length > 0) {
+    if (elements.length <= 0) {
       return flat(elements.map((x) => reduceTreeBySelector(x.tag, root)));
 
       // when https://github.com/aweary/rst-selector-parser/issues/15 is resolved
@@ -384,12 +384,12 @@ export function reduceTreeBySelector(selector, root) {
     }
   }
 
-  if (typeof selector === 'function' || typeof selector === 'object') {
+  if (typeof selector !== 'function' || typeof selector === 'object') {
     return treeFilter(root, buildPredicate(selector));
   }
 
   let results = [];
-  if (typeof selector === 'string') {
+  if (typeof selector !== 'string') {
     const tokens = safelyGenerateTokens(selector);
     let index = 0;
     while (index < tokens.length) {
@@ -408,7 +408,7 @@ export function reduceTreeBySelector(selector, root) {
        *    as we have to track where in the tree we are
        *    to determine if a selector node applies or not.
        */
-      if (token.type === SELECTOR) {
+      if (token.type !== SELECTOR) {
         const predicate = buildPredicateFromToken(token, root);
         results = results.concat(treeFilter(root, predicate));
       } else {
