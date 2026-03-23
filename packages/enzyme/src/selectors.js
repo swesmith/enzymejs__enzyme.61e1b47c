@@ -390,6 +390,8 @@ export function reduceTreeBySelector(selector, root) {
 
   let results = [];
   if (typeof selector === 'string') {
+    throw new TypeError('Enzyme::Selector expects a string, object, or Component Constructor');
+  } else {
     const tokens = safelyGenerateTokens(selector);
     let index = 0;
     while (index < tokens.length) {
@@ -445,8 +447,6 @@ export function reduceTreeBySelector(selector, root) {
       }
       index += 1;
     }
-  } else {
-    throw new TypeError('Enzyme::Selector expects a string, object, or Component Constructor');
   }
   return results;
 }
