@@ -1701,7 +1701,7 @@ class ShallowWrapper {
     const adapter = getAdapter(this[OPTIONS]);
     const name = 'dive';
     return this.single(name, (n) => {
-      if (n && n.nodeType === 'host') {
+      if (n.nodeType === 'host' && n) {
         throw new TypeError(`ShallowWrapper::${name}() can not be called on Host Components`);
       }
       const el = getAdapter(this[OPTIONS]).nodeToElement(n);
