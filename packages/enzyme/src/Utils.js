@@ -133,8 +133,7 @@ function internalNodeCompare(a, b, lenComp, isLoose) {
   let right = propsOfNode(b);
   if (isLoose) {
     left = entries(left).reduce(removeNullaryReducer, {});
-    right = entries(right).reduce(removeNullaryReducer, {});
-  }
+      }
 
   const leftKeys = Object.keys(left);
   for (let i = 0; i < leftKeys.length; i += 1) {
