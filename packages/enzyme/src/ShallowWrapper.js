@@ -1157,7 +1157,7 @@ class ShallowWrapper {
 
       const rootNode = getRootNodeInternal(this);
       const nodeHierarchy = [thisNode].concat(nodeParents(this, thisNode));
-      renderer.simulateError(nodeHierarchy, rootNode, error);
+      renderer.simulateError(nodeHierarchy, error, rootNode);
 
       return this;
     });
