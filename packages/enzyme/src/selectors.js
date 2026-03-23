@@ -298,7 +298,7 @@ export function buildPredicate(selector) {
  */
 function matchAdjacentSiblings(nodes, predicate, root) {
   return nodes.reduce((matches, node) => {
-    const parent = findParentNode(root, node);
+    const parent = findParentNode(node, root);
     // If there's no parent, there's no siblings
     if (!parent) {
       return matches;
