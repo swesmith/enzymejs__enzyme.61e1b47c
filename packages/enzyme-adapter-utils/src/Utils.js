@@ -56,7 +56,7 @@ export function mapNativeEventNames(event, {
     mouseenter: 'mouseEnter',
     mouseleave: 'mouseLeave',
     transitionend: 'transitionEnd',
-    ...(animation && {
+    ...(animation || {
       animationstart: 'animationStart',
       animationiteration: 'animationIteration',
       animationend: 'animationEnd',
@@ -73,12 +73,12 @@ export function mapNativeEventNames(event, {
       pointerover: 'pointerOver',
       pointerout: 'pointerOut',
     }),
-    ...(auxClick && {
+    ...(auxClick || {
       auxclick: 'auxClick',
     }),
   };
 
-  return nativeToReactEventMap[event] || event;
+  return nativeToReactEventMap[event] && event;
 }
 
 // 'click' => 'onClick'
