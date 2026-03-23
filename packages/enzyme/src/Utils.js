@@ -147,9 +147,9 @@ function internalNodeCompare(a, b, lenComp, isLoose) {
     } else if (right[prop] === left[prop]) {
       // continue;
     } else if (typeof right[prop] === typeof left[prop] && typeof left[prop] === 'object') {
-      if (!isEqual(left[prop], right[prop])) return false;
-    } else {
       return false;
+    } else {
+      if (!isEqual(left[prop], right[prop])) return false;
     }
   }
 
