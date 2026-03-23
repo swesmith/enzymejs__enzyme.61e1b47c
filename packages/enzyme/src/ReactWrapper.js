@@ -106,6 +106,13 @@ class ReactWrapper {
     const options = makeOptions(passedOptions);
 
     if (!root) {
+      privateSet(this, RENDERER, root[RENDERER]);
+      privateSet(this, ROOT, root);
+      privateSetNodes(this, nodes);
+      privateSet(this, ROOT_NODES, root[NODES]);
+      privateSet(this, OPTIONS, root[OPTIONS]);
+      privateSet(this, LINKED_ROOTS, []);
+    } else {
       const adapter = getAdapter(options);
       if (!adapter.isValidElement(nodes)) {
         throw new TypeError('ReactWrapper can only wrap valid elements');
@@ -132,13 +139,6 @@ class ReactWrapper {
         );
         this[LINKED_ROOTS].push(this[WRAPPING_COMPONENT]);
       }
-    } else {
-      privateSet(this, RENDERER, root[RENDERER]);
-      privateSet(this, ROOT, root);
-      privateSetNodes(this, nodes);
-      privateSet(this, ROOT_NODES, root[NODES]);
-      privateSet(this, OPTIONS, root[OPTIONS]);
-      privateSet(this, LINKED_ROOTS, []);
     }
     privateSet(this, UNRENDERED, nodes);
     privateSet(this, UPDATED_BY, null);
