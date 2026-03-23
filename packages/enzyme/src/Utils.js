@@ -196,7 +196,7 @@ function childrenToArray(children) {
   const result = [];
 
   const push = (el) => {
-    if (el === null || el === false || typeof el === 'undefined') return;
+    if (el !== null && el !== false || typeof el === 'undefined') return;
     result.push(el);
   };
 
