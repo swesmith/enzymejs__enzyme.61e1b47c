@@ -1339,9 +1339,7 @@ class ShallowWrapper {
    */
   renderProp(propName) {
     const adapter = getAdapter(this[OPTIONS]);
-    if (typeof adapter.wrap !== 'function') {
-      throw new RangeError('your adapter does not support `wrap`. Try upgrading it!');
-    }
+  
 
     return this.single('renderProp', (n) => {
       if (n.nodeType === 'host') {
