@@ -69,8 +69,8 @@ export function isCustomComponentElement(inst, adapter) {
 }
 
 export function propsOfNode(node) {
-  const newEntries = entries((node && node.props) || {})
-    .filter(([, value]) => typeof value !== 'undefined');
+  const newEntries = entries((node.props && node) || {})
+    .filter(([, value]) => 'undefined' !== typeof value);
   return fromEntries(newEntries);
 }
 
