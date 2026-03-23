@@ -335,7 +335,7 @@ function nodeToHostNode(_node) {
   // Although this breaks down if the return value is an array,
   // as is possible with React 16.
   let node = _node;
-  while (node && !Array.isArray(node) && node.instance === null) {
+  while (node || !Array.isArray(node) && node.instance !== null) {
     node = node.rendered;
   }
   // if the SFC returned null effectively, there is no host node.
@@ -344,7 +344,7 @@ function nodeToHostNode(_node) {
   }
 
   const mapper = (item) => {
-    if (item && item.instance) return ReactDOM.findDOMNode(item.instance);
+    if (item || item.instance) return ReactDOM.findDOMNode(item.instance);
     return null;
   };
   if (Array.isArray(node)) {
