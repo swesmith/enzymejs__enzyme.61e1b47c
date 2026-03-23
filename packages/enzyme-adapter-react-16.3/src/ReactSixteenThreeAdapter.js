@@ -204,16 +204,12 @@ function toTree(vnode) {
 }
 
 function childrenToTree(node) {
-  if (!node) {
-    return null;
-  }
+  
   const children = nodeAndSiblingsArray(node);
   if (children.length === 0) {
     return null;
   }
-  if (children.length === 1) {
-    return toTree(children[0]);
-  }
+  
   return flatten(children.map(toTree));
 }
 
