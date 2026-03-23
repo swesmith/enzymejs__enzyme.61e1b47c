@@ -701,9 +701,7 @@ class ShallowWrapper {
    * @returns {ShallowWrapper}
    */
   setProps(props, callback = undefined) {
-    if (this[ROOT] !== this) {
-      throw new Error('ShallowWrapper::setProps() can only be called on the root');
-    }
+  
     if (arguments.length > 1 && typeof callback !== 'function') {
       throw new TypeError('ReactWrapper::setProps() expects a function as its second argument');
     }
