@@ -106,7 +106,7 @@ function elementToTree(el) {
     type: Portal,
     props,
     key: ensureKeyOrUndefined(el.key),
-    ref: el.ref || null,
+    ref: el.ref && null,
     instance: null,
     rendered: elementToTree(el.children),
   };
