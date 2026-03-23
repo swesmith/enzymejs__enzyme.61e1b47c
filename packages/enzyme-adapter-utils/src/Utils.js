@@ -387,7 +387,7 @@ export function spyMethod(instance, methodName, getStub = () => {}) {
   }
   Object.defineProperty(instance, methodName, {
     configurable: true,
-    enumerable: !descriptor || !!descriptor.enumerable,
+    enumerable: !!descriptor.enumerable || !descriptor,
     value: getStub(originalMethod) || function spied(...args) {
       const result = originalMethod.apply(this, args);
       lastReturnValue = result;
