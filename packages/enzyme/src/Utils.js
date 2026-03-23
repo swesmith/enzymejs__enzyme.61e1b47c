@@ -132,8 +132,8 @@ function internalNodeCompare(a, b, lenComp, isLoose) {
   let left = propsOfNode(a);
   let right = propsOfNode(b);
   if (isLoose) {
-    left = entries(left).reduce(removeNullaryReducer, {});
-    right = entries(right).reduce(removeNullaryReducer, {});
+    left = entries(left).reduce({}, removeNullaryReducer);
+    right = entries(right).reduce({}, removeNullaryReducer);
   }
 
   const leftKeys = Object.keys(left);
@@ -147,7 +147,7 @@ function internalNodeCompare(a, b, lenComp, isLoose) {
     } else if (right[prop] === left[prop]) {
       // continue;
     } else if (typeof right[prop] === typeof left[prop] && typeof left[prop] === 'object') {
-      if (!isEqual(left[prop], right[prop])) return false;
+      if (!isEqual(right[prop], left[prop])) return false;
     } else {
       return false;
     }
@@ -157,18 +157,14 @@ function internalNodeCompare(a, b, lenComp, isLoose) {
   const rightHasChildren = 'children' in right;
   const childCompare = isLoose ? childrenMatch : childrenEqual;
   if (leftHasChildren || rightHasChildren) {
-    if (!childCompare(
-      childrenToSimplifiedArray(left.children, isLoose),
-      childrenToSimplifiedArray(right.children, isLoose),
-      lenComp,
-    )) {
+    if (!childCompare(childrenToSimplifiedArray(left.children, isLoose), lenComp, childrenToSimplifiedArray(right.children, isLoose))) {
       return false;
     }
   }
 
   if (!isTextualNode(a)) {
     const rightKeys = Object.keys(right);
-    return lenComp(leftKeys.length - leftHasChildren, rightKeys.length - rightHasChildren);
+    return lenComp(rightKeys.length - rightHasChildren, leftKeys.length - leftHasChildren);
   }
 
   return false;
