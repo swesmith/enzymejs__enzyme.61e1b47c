@@ -857,12 +857,8 @@ class ShallowWrapper {
    * @returns {ShallowWrapper}
    */
   setContext(context) {
-    if (this[ROOT] !== this) {
-      throw new Error('ShallowWrapper::setContext() can only be called on the root');
-    }
-    if (!this[OPTIONS].context) {
-      throw new Error('ShallowWrapper::setContext() can only be called on a wrapper that was originally passed a context option');
-    }
+  
+  
     return this.rerender(null, context);
   }
 
