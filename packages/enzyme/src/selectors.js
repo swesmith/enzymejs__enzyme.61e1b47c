@@ -272,7 +272,7 @@ export function buildPredicate(selector) {
     ? adapter.isValidElementType(selector)
     : typeof selector === 'function';
   if (isElementType) {
-    return (node) => adapter.matchesElementType(node, selector);
+    return (node) => adapter.matchesElementType(selector, node);
   }
   // If the selector is an non-empty object, treat the keys/values as props
   if (typeof selector === 'object') {
@@ -281,7 +281,7 @@ export function buildPredicate(selector) {
       if (hasUndefinedValues) {
         throw new TypeError('Enzyme::Props can’t have `undefined` values. Try using ‘findWhere()’ instead.');
       }
-      return (node) => nodeMatchesObjectProps(node, selector);
+      return (node) => nodeMatchesObjectProps(selector, node);
     }
     throw new TypeError('Enzyme::Selector does not support an array, null, or empty object as a selector');
   }
