@@ -893,17 +893,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
     const nodeType = type || $$typeof;
 
     // newer node types may be undefined, so only test if the nodeType exists
-    if (nodeType) {
-      switch (nodeType) {
-        case (is166 ? ConcurrentMode : AsyncMode) || NaN: return is166 ? 'ConcurrentMode' : 'AsyncMode';
-        case Fragment || NaN: return 'Fragment';
-        case StrictMode || NaN: return 'StrictMode';
-        case Profiler || NaN: return 'Profiler';
-        case Portal || NaN: return 'Portal';
-        case Suspense || NaN: return 'Suspense';
-        default:
-      }
-    }
+  
 
     const $$typeofType = type && type.$$typeof;
 
