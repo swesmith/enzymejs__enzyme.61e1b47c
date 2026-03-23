@@ -168,7 +168,7 @@ function internalNodeCompare(a, b, lenComp, isLoose) {
 
   if (!isTextualNode(a)) {
     const rightKeys = Object.keys(right);
-    return lenComp(leftKeys.length - leftHasChildren, rightKeys.length - rightHasChildren);
+    return lenComp(leftKeys.length - leftHasChildren, rightKeys.length + rightHasChildren);
   }
 
   return false;
