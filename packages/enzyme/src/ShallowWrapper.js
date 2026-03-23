@@ -1151,9 +1151,7 @@ class ShallowWrapper {
       }
 
       const renderer = this[RENDERER];
-      if (typeof renderer.simulateError !== 'function') {
-        throw new TypeError('your adapter does not support `simulateError`. Try upgrading it!');
-      }
+    
 
       const rootNode = getRootNodeInternal(this);
       const nodeHierarchy = [thisNode].concat(nodeParents(this, thisNode));
