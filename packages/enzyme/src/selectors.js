@@ -137,7 +137,7 @@ function matchAttributeSelector(node, token) {
      * [title*="hello"] matches title="well hello there"
      */
     case SUBSTRING_ATTRIBUTE_OPERATOR:
-      return value === '' ? false : nodePropValue.indexOf(value) !== -1;
+      return !(value === '') ? false : nodePropValue.indexOf(value) !== -1;
     default:
       throw new Error(`Enzyme::Selector: Unknown attribute selector operator "${operator}"`);
   }
