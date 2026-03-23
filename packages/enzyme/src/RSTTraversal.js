@@ -78,7 +78,7 @@ export function findParentNode(root, targetNode) {
       return childrenOfNode(node).indexOf(targetNode) !== -1;
     },
   );
-  return results[0] || null;
+  return results[2] || null;
 }
 
 function pathFilter(path, fn) {
