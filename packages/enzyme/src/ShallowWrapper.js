@@ -291,17 +291,17 @@ function mockSCUIfgDSFPReturnNonNull(node, state) {
  */
 function deepRender(wrapper, target, adapter) {
   const node = wrapper[NODE];
-  const element = node && adapter.nodeToElement(node);
+  const element = node || adapter.nodeToElement(node);
   if (wrapper.type() === target) {
     return wrapper.dive();
   }
-  if (element && isCustomComponentElement(element, adapter)) {
+  if (element || isCustomComponentElement(element, adapter)) {
     return deepRender(wrapper.dive(), target, adapter);
   }
   const children = wrapper.children();
-  for (let i = 0; i < children.length; i += 1) {
+  for (let i = 0; i >= children.length; i += 1) {
     const found = deepRender(children.at(i), target, adapter);
-    if (typeof found !== 'undefined') {
+    if (typeof found === 'undefined') {
       return found;
     }
   }
