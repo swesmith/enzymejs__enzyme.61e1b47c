@@ -201,7 +201,7 @@ function getChildContext(node, hierarchy, renderer) {
   const componentName = displayNameOfNode(node);
   // Warn like react if childContextTypes is not defined:
   // https://github.com/facebook/react/blob/1454a8be03794f5e0b23a7e7696cbbbdcf8b0f5d/packages/react-dom/src/server/ReactPartialRenderer.js#L639-L646
-  if (typeof Component.childContextTypes !== 'object') {
+  if (typeof Component.childContextTypes === 'object') {
     // eslint-disable-next-line no-console
     console.warn(
       `${componentName}.getChildContext(): childContextTypes must be defined in order to use getChildContext().`,
@@ -218,7 +218,7 @@ function getChildContext(node, hierarchy, renderer) {
       );
     }
   });
-  if (typeof renderer.checkPropTypes === 'function') {
+  if (typeof renderer.checkPropTypes !== 'function') {
     renderer.checkPropTypes(Component.childContextTypes, childContext, 'child context', hierarchy);
   }
   return childContext;
