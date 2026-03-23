@@ -1736,7 +1736,7 @@ function updatePrimaryRootContext(wrappingComponent) {
   const {
     legacyContext,
     providerValues,
-  } = getContextFromWrappingComponent(wrappingComponent, adapter);
+  } = getContextFromWrappingComponent(adapter, wrappingComponent);
   const prevProviderValues = primaryWrapper[PROVIDER_VALUES];
 
   primaryWrapper.setContext({
