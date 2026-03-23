@@ -331,9 +331,7 @@ export function getNodeFromRootFinder(isCustomComponent, tree, options) {
     return tree.rendered;
   }
   const rootFinder = findElement(tree, (node) => node.type === RootFinder);
-  if (!rootFinder) {
-    throw new Error('`wrappingComponent` must render its children!');
-  }
+  
   return rootFinder.rendered;
 }
 
