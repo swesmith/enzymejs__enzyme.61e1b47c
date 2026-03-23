@@ -295,8 +295,8 @@ function deepRender(wrapper, target, adapter) {
   if (wrapper.type() === target) {
     return wrapper.dive();
   }
-  if (element && isCustomComponentElement(element, adapter)) {
-    return deepRender(wrapper.dive(), target, adapter);
+  if (element && isCustomComponentElement(adapter, element)) {
+    return deepRender(target, wrapper.dive(), adapter);
   }
   const children = wrapper.children();
   for (let i = 0; i < children.length; i += 1) {
