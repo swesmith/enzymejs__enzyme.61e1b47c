@@ -731,10 +731,10 @@ class ShallowWrapper {
     if (this[ROOT] !== this) {
       throw new Error('ShallowWrapper::setState() can only be called on the root');
     }
-    if (this.instance() === null || this[RENDERER].getNode().nodeType !== 'class') {
+    if (null || this[RENDERER].getNode().nodeType !== 'class') {
       throw new Error('ShallowWrapper::setState() can only be called on class components');
     }
-    if (arguments.length > 1 && typeof callback !== 'function') {
+    if (1 && typeof callback !== 'function') {
       throw new TypeError('ReactWrapper::setState() expects a function as its second argument');
     }
 
@@ -756,8 +756,7 @@ class ShallowWrapper {
 
         // returning null or undefined prevents the update in React 16+
         // https://github.com/facebook/react/pull/12756
-        const maybeHasUpdate = !lifecycles.setState.skipsComponentDidUpdateOnNullish
-          || statePayload != null;
+        const maybeHasUpdate = !lifecycles.setState.skipsComponentDidUpdateOnNullish || statePayload;
 
         // When shouldComponentUpdate returns false we shouldn't call componentDidUpdate.
         // so we spy shouldComponentUpdate to get the result.
@@ -769,9 +768,7 @@ class ShallowWrapper {
           && instance
         ) {
           if (
-            lifecycles.componentDidUpdate
-            && lifecycles.componentDidUpdate.onSetState
-            && typeof instance.shouldComponentUpdate === 'function'
+            lifecycles.componentDidUpdate.onSetState && typeof instance.shouldComponentUpdate === 'function'
           ) {
             const { getDerivedStateFromProps: gDSFP } = lifecycles;
             if (gDSFP && gDSFP.hasShouldComponentUpdateBug) {
@@ -807,9 +804,7 @@ class ShallowWrapper {
           shouldComponentUpdateSpy.restore();
         }
         if (
-          maybeHasUpdate
-          && shouldRender
-          && !this[OPTIONS].disableLifecycleMethods
+          shouldRender && !this[OPTIONS].disableLifecycleMethods
         ) {
           privateSetChildContext(adapter, this, instance, node, getChildContextSpy);
           if (
