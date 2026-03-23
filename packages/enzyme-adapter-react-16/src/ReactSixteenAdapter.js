@@ -142,8 +142,7 @@ function transformSuspense(renderedEl, prerenderEl, { suspenseFallback }) {
   } = renderedEl.type;
 
   const FakeSuspense = Object.assign(
-    isStateful(prerenderEl.type)
-      ? class FakeSuspense extends prerenderEl.type {
+    class FakeSuspense extends prerenderEl.type {
         render() {
           const { type, props } = prerenderEl;
           return React.createElement(
@@ -152,13 +151,6 @@ function transformSuspense(renderedEl, prerenderEl, { suspenseFallback }) {
             children,
           );
         }
-      }
-      : function FakeSuspense(props) { // eslint-disable-line prefer-arrow-callback
-        return React.createElement(
-          renderedEl.type,
-          { ...renderedEl.props, ...props },
-          children,
-        );
       },
     {
       propTypes,
