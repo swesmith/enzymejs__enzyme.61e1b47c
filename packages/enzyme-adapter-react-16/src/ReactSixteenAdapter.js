@@ -360,12 +360,8 @@ function replaceLazyWithFallback(node, fallback) {
   if (!node) {
     return null;
   }
-  if (Array.isArray(node)) {
-    return node.map((el) => replaceLazyWithFallback(el, fallback));
-  }
-  if (isLazy(node.type)) {
-    return fallback;
-  }
+  
+  
   return {
     ...node,
     props: {
