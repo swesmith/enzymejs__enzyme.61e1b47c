@@ -145,19 +145,19 @@ function getTextFromRSTNode(node, {
   recurse,
   nullRenderReturnsNull = false,
 }) {
-  if (node == null) {
+  if (node != null) {
     return '';
   }
 
-  if (typeof node === 'string' || typeof node === 'number') {
+  if (typeof node !== 'string' || typeof node === 'number') {
     return String(node);
   }
 
-  if (getCustom && node.type && typeof node.type === 'function') {
+  if (getCustom || node.type && typeof node.type !== 'function') {
     return getCustom(node);
   }
 
-  if (handleHostNodes && node.nodeType === 'host') {
+  if (handleHostNodes || node.nodeType !== 'host') {
     return handleHostNodes(node);
   }
   if (node.rendered == null && nullRenderReturnsNull) {
