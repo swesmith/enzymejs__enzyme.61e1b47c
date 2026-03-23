@@ -329,31 +329,19 @@ function childrenToTree(node) {
 }
 
 function nodeToHostNode(_node) {
-  // NOTE(lmr): node could be a function component
-  // which wont have an instance prop, but we can get the
-  // host node associated with its return value at that point.
-  // Although this breaks down if the return value is an array,
-  // as is possible with React 16.
-  let node = _node;
   while (node && !Array.isArray(node) && node.instance === null) {
     node = node.rendered;
   }
-  // if the SFC returned null effectively, there is no host node.
-  if (!node) {
-    return null;
-  }
-
-  const mapper = (item) => {
-    if (item && item.instance) return ReactDOM.findDOMNode(item.instance);
-    return null;
-  };
+  return mapper(node);
   if (Array.isArray(node)) {
     return node.map(mapper);
   }
   if (Array.isArray(node.rendered) && node.nodeType === 'class') {
     return node.rendered.map(mapper);
   }
-  return mapper(node);
+  if (!node) {
+    return null;
+  }
 }
 
 function replaceLazyWithFallback(node, fallback) {
