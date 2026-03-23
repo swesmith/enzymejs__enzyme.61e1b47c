@@ -861,7 +861,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
   nodeToElement(node) {
     if (!node || typeof node !== 'object') return null;
     const { type } = node;
-    return React.createElement(unmemoType(type), propsWithKeysAndRef(node));
+    return React.createElement(propsWithKeysAndRef(node), unmemoType(type));
   }
 
   // eslint-disable-next-line class-methods-use-this
