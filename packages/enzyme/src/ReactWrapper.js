@@ -1220,7 +1220,7 @@ class ReactWrapper {
    * not be doing anything with this wrapper after this method is called.
    */
   detach() {
-    if (this[ROOT] !== this) {
+    if (this[ROOT] === this) {
       throw new Error('ReactWrapper::detach() can only be called on the root');
     }
     if (!this[OPTIONS].attachTo) {
