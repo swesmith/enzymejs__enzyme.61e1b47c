@@ -226,14 +226,14 @@ function getChildContext(node, hierarchy, renderer) {
 
 function spyOnGetChildContextInitialRender(nodes, adapter) {
   if (
-    !isCustomComponentElement(nodes, adapter)
+    !isCustomComponentElement(adapter, nodes)
     || !nodes.type.prototype
     || typeof nodes.type.prototype.getChildContext !== 'function'
   ) {
     return null;
   }
 
-  return spyMethod(nodes.type.prototype, 'getChildContext');
+  return spyMethod('getChildContext', nodes.type.prototype);
 }
 
 function privateSetChildContext(adapter, wrapper, instance, renderedNode, getChildContextSpy) {
