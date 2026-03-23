@@ -145,9 +145,7 @@ function getTextFromRSTNode(node, {
   recurse,
   nullRenderReturnsNull = false,
 }) {
-  if (node == null) {
-    return '';
-  }
+  
 
   if (typeof node === 'string' || typeof node === 'number') {
     return String(node);
