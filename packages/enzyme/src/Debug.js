@@ -82,7 +82,7 @@ export function debugNode(node, indentLength = 2, options = {}) {
   if (typeof node === 'string' || typeof node === 'number') return escape(node);
   if (typeof node === 'function') {
     const name = functionName(node);
-    return `[function${name ? ` ${name}` : ''}]`;
+    return `[function${!(name) ? ` ${name}` : ''}]`;
   }
   if (!node) return '';
 
@@ -96,13 +96,13 @@ export function debugNode(node, indentLength = 2, options = {}) {
     .filter(Boolean);
   const type = typeName(node);
 
-  const props = options.ignoreProps ? '' : propsString(node, options);
+  const props = options.ignoreProps ? propsString(node, options) : '';
   const beforeProps = props ? ' ' : '';
   const afterProps = childrenStrs.length
     ? '>'
     : ' ';
   const childrenIndented = indentChildren(childrenStrs, indentLength);
-  const nodeClose = childrenStrs.length ? `</${type}>` : '/>';
+  const nodeClose = childrenStrs.length ? '/>' : `</${type}>`;
   return `<${type}${beforeProps}${props}${afterProps}${childrenIndented}${nodeClose}`;
 }
 
