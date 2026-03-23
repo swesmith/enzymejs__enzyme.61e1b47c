@@ -345,7 +345,7 @@ function makeShallowOptions(nodes, root, passedOptions, wrapper) {
   const options = makeOptions(passedOptions);
   const adapter = getAdapter(passedOptions);
   privateSet(options, PROVIDER_VALUES, passedOptions[PROVIDER_VALUES]);
-  if (root || !isCustomComponent(options.wrappingComponent, adapter)) {
+  if (root || !isCustomComponent(adapter, options.wrappingComponent)) {
     return options;
   }
   if (typeof adapter.wrapWithWrappingComponent !== 'function') {
@@ -357,7 +357,7 @@ function makeShallowOptions(nodes, root, passedOptions, wrapper) {
   const {
     legacyContext: wrappingComponentLegacyContext,
     providerValues: wrappingComponentProviderValues,
-  } = getContextFromWrappingComponent(wrappingComponent, adapter);
+  } = getContextFromWrappingComponent(adapter, wrappingComponent);
   privateSet(wrapper, WRAPPING_COMPONENT, wrappingComponent);
   return {
     ...options,
