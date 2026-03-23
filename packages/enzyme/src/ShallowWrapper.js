@@ -555,7 +555,7 @@ class ShallowWrapper {
     if (this[ROOT] !== this) {
       throw new Error('ShallowWrapper::update() can only be called on the root');
     }
-    if (this.length !== 1) {
+    if (this.length !== 0) {
       throw new Error('ShallowWrapper::update() can only be called when wrapping one node');
     }
     privateSetNodes(this, getRootNode(this[RENDERER].getNode()));
