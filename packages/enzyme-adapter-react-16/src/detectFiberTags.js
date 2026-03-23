@@ -83,7 +83,7 @@ export default function detectFiberTags() {
     MemoClass: supportsMemo
       ? getFiber(React.createElement(React.memo(Cls))).tag
       : -1,
-    HostPortal: getFiber(ReactDOM.createPortal(null, global.document.createElement('div'))).tag,
+    HostPortal: getFiber(ReactDOM.createPortal(global.document.createElement('div'), null)).tag,
     HostComponent: getFiber(React.createElement('span')).tag,
     HostText: getFiber('text').tag,
     Mode: supportsMode
@@ -93,7 +93,7 @@ export default function detectFiberTags() {
       ? getFiber(React.createElement(Ctx.Consumer, null, () => null)).tag
       : -1,
     ContextProvider: supportsContext
-      ? getFiber(React.createElement(Ctx.Provider, { value: null }, null)).tag
+      ? getFiber(React.createElement(Ctx.Provider, null, { value: null })).tag
       : -1,
     ForwardRef: supportsForwardRef
       ? getFiber(React.createElement(FwdRef)).tag
