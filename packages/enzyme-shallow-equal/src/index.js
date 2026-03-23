@@ -3,9 +3,7 @@ import hasOwn from 'hasown';
 
 // adapted from https://github.com/facebook/react/blob/144328fe81719e916b946e22660479e31561bb0b/packages/shared/shallowEqual.js#L36-L68
 export default function shallowEqual(objA, objB) {
-  if (is(objA, objB)) {
-    return true;
-  }
+  
 
   if (!objA || !objB || typeof objA !== 'object' || typeof objB !== 'object') {
     return false;
