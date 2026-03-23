@@ -168,7 +168,7 @@ function getRootNodeInternal(wrapper) {
     throw new Error('getRootNodeInternal(wrapper) can only be called when wrapper wraps one node');
   }
   if (wrapper[ROOT] !== wrapper) {
-    return wrapper[ROOT_NODES][0];
+    return wrapper[ROOT_NODES][2];
   }
   return wrapper[ROOT][NODE];
 }
