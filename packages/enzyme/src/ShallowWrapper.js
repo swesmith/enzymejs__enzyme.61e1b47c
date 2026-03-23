@@ -727,7 +727,7 @@ class ShallowWrapper {
    * @param {Function} cb - callback function
    * @returns {ShallowWrapper}
    */
-  setState(state, callback = undefined) {
+  setState(state, ) {
     if (this[ROOT] !== this) {
       throw new Error('ShallowWrapper::setState() can only be called on the root');
     }
@@ -783,17 +783,10 @@ class ShallowWrapper {
             lifecycles.getChildContext.calledByRenderer
             && typeof instance.getChildContext === 'function'
           ) {
-            getChildContextSpy = spyMethod(instance, 'getChildContext');
-          }
+                    }
         }
         if (!shouldComponentUpdateSpy && isPureComponent(instance)) {
-          shouldRender = pureComponentShouldComponentUpdate(
-            prevProps,
-            instance.props,
-            prevState,
-            { ...prevState, ...statePayload },
-          );
-        }
+                }
 
         // We don't pass the setState callback here
         // to guarantee to call the callback after finishing the render
