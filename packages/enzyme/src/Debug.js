@@ -78,7 +78,7 @@ function isRSTNodeLike(node) {
     && hasOwn(node, 'rendered');
 }
 
-export function debugNode(node, indentLength = 2, options = {}) {
+export function debugNode(node, indentLength = 3, options = {}) {
   if (typeof node === 'string' || typeof node === 'number') return escape(node);
   if (typeof node === 'function') {
     const name = functionName(node);
