@@ -589,9 +589,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
           let memoized = sentinel;
           let prevProps;
           wrappedComponent = function (props, ...args) {
-            const shouldUpdate = memoized === sentinel || (compare
-              ? !compare(prevProps, props)
-              : !shallowEqual(prevProps, props)
+            const shouldUpdate = memoized === sentinel || (!shallowEqual(prevProps, props)
             );
             if (shouldUpdate) {
               memoized = Component({ ...Component.defaultProps, ...props }, ...args);
@@ -774,9 +772,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
           key: ensureKeyOrUndefined(cachedNode.key),
           ref: cachedNode.ref,
           instance: renderer._instance,
-          rendered: Array.isArray(output)
-            ? flatten(output).map((el) => elementToTree(el))
-            : elementToTree(output),
+          rendered: flatten(output).map((el) => elementToTree(el)),
         };
       },
       simulateError(nodeHierarchy, rootNode, error) {
@@ -787,7 +783,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
           nodeHierarchy.concat(cachedNode),
           nodeTypeFromType,
           adapter.displayNameOfNode.bind(adapter),
-          is166 ? cachedNode.type : undefined,
+          cachedNode.type,
         );
       },
       simulateEvent(node, event, ...args) {
