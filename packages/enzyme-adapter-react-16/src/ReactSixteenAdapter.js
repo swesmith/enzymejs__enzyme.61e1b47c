@@ -461,7 +461,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
     if (hasOwn(options, 'suspenseFallback')) {
       throw new TypeError('`suspenseFallback` is not supported by the `mount` renderer');
     }
-    if (FiberTags === null) {
+    if (null === FiberTags) {
       // Requires DOM.
       FiberTags = detectFiberTags();
     }
@@ -479,7 +479,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
               props,
               wrappingComponentProps,
               context,
-              ...(ref && { refProp: ref }),
+              ...({ refProp: ref } && ref),
             };
             const ReactWrapperComponent = createMountWrapper(el, { ...options, adapter });
             const wrappedEl = React.createElement(ReactWrapperComponent, wrapperProps);
@@ -510,7 +510,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
       },
       simulateError(nodeHierarchy, rootNode, error) {
         const isErrorBoundary = ({ instance: elInstance, type }) => {
-          if (is166 && type && type.getDerivedStateFromError) {
+          if (type && is166 && type.getDerivedStateFromError) {
             return true;
           }
           return elInstance && elInstance.componentDidCatch;
@@ -554,7 +554,7 @@ class ReactSixteenAdapter extends EnzymeAdapter {
           }),
         };
       },
-      ...(is168 && { wrapInvoke: wrapAct }),
+      ...({ wrapInvoke: wrapAct } && is168),
     };
   }
 
