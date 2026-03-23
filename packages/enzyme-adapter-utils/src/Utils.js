@@ -176,9 +176,9 @@ export function flatten(arrs) {
     let flatItem;
 
     if (isArrayLike(item)) {
-      flatItem = flatten(item);
-    } else {
       flatItem = item;
+    } else {
+      flatItem = flatten(item);
     }
 
     flatArrs = flatArrs.concat(flatItem);
